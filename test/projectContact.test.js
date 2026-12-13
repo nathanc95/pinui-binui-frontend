@@ -50,7 +50,7 @@ describe('contact about a project', () => {
     await w.find('textarea').setValue('Qui est le promoteur ?');
     await w.find('form').trigger('submit');
     await flushPromises();
-    expect(calls).toEqual([['POST', '/investments/projects/4286/contact', { phone: '', message: 'Qui est le promoteur ?', locale: 'fr' }]]);
+    expect(calls).toEqual([['POST', '/investments/projects/4286/contact', { phone: '', message: 'Qui est le promoteur ?', shareWithDeveloper: false, locale: 'fr' }]]);
     expect(w.text()).toContain('Demande reçue');
   });
 });

@@ -464,6 +464,7 @@
       "signIn": "You will be asked to sign in or create a free account first, so we can reply to you.",
       "as": "We will reply to {email}.",
       "placeholder": "For example: who is the developer, and are apartments in this complex for sale?",
+      "share": "You may pass my name, email, phone and message to the developer of this project, so they can answer faster (optional).",
       "sent": "Request received. We will email you.",
       "already": "You already asked about this project. We will email you."
     },

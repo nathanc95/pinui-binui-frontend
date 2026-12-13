@@ -464,6 +464,7 @@
       "signIn": "Vous devrez d’abord vous connecter ou créer un compte gratuit, pour que nous puissions vous répondre.",
       "as": "Nous répondrons à {email}.",
       "placeholder": "Par exemple : qui est le promoteur, et des appartements de ce périmètre sont-ils à vendre ?",
+      "share": "Vous pouvez transmettre mon nom, mon e-mail, mon téléphone et mon message au promoteur de ce projet, pour une réponse plus rapide (facultatif).",
       "sent": "Demande reçue. Nous vous écrirons par e-mail.",
       "already": "Vous avez déjà posé une question sur ce projet. Nous vous écrirons par e-mail."
     },

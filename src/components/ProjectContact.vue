@@ -16,7 +16,7 @@ const open = ref(route.query.contact === '1');
 const busy = ref(false);
 const error = ref('');
 const result = ref('');
-const form = reactive({ phone: '', message: '' });
+const form = reactive({ phone: '', message: '', shareWithDeveloper: false });
 
 watch(() => props.project.complexId, () => {
   open.value = false;
@@ -59,6 +59,9 @@ const signInLink = () => ({
       <label class="field">{{ t('cta.phone') }}<input v-model="form.phone" type="tel" autocomplete="tel" maxlength="40" class="input" /></label>
       <label class="field">{{ t('cta.message') }}
         <textarea v-model="form.message" rows="3" maxlength="2000" class="input" :placeholder="t('projects.contact.placeholder')" />
+      </label>
+      <label class="flex items-start gap-2 text-sm leading-snug">
+        <input v-model="form.shareWithDeveloper" type="checkbox" class="mt-0.5 size-4 shrink-0" />{{ t('projects.contact.share') }}
       </label>
       <p class="help">{{ t('cta.consent') }}</p>
       <p v-if="error" role="alert" class="notice-error">{{ error }}</p>
