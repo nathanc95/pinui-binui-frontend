@@ -1,0 +1,478 @@
+{
+  "app": {
+    "name": "Pinui-Binui Intelligence",
+    "tagline": "Les données publiques du renouvellement urbain en Israël",
+    "nav": {
+      "deals": "Opportunités",
+      "admin": "Admin",
+      "signIn": "Connexion",
+      "signOut": "Déconnexion",
+      "projects": "Projets réels"
+    },
+    "language": "Langue",
+    "currency": "Devise",
+    "fxNote": "Taux indicatifs du {date} : 1 $ = {usd} ₪, 1 € = {eur} ₪",
+    "footer": "Plateforme de données et de gestion immobilière. Nous ne sommes ni un agent immobilier israélien agréé (Metavech), ni un cabinet d'avocats, ni un conseiller financier. Les données publiques proviennent de data.gov.il et peuvent être tardives, incomplètes ou erronées. Rien ici ne constitue une offre, une recommandation ou une promesse de résultat.",
+    "loading": "Chargement…",
+    "retry": "Réessayer",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "back": "Retour aux opportunités"
+  },
+  "banner": {
+    "title": "Long terme, illiquide et très risqué",
+    "text": "Les appartements Pinui-Binui à moins de 1 500 000 ₪ sont en général des placements de 7 à 12 ans ou plus, surtout dans des villes en croissance hors du centre : Haïfa, Beer-Sheva, Ashkelon, Lod, Ramla et Hadera. Les projets prennent souvent du retard et certains sont annulés. N'y consacrez que des fonds que vous pouvez immobiliser dix ans ou davantage."
+  },
+  "filters": {
+    "title": "Filtrer les opportunités",
+    "tier": "Niveau de risque",
+    "maxPrice": "Prix maximum (NIS)",
+    "city": "Ville",
+    "allCities": "Toutes les villes",
+    "minScore": "Score d'avancement minimum : {score}",
+    "reset": "Réinitialiser les filtres",
+    "minScoreLabel": "Score minimum",
+    "tierShort": "Niveau"
+  },
+  "list": {
+    "title": "Renouvellement urbain à moins de 1,5 M ₪",
+    "count": "Aucune opportunité | 1 opportunité | {count} opportunités",
+    "empty": "Aucune opportunité ne correspond à ces filtres. Élargissez le prix, le niveau ou le score.",
+    "error": "Les opportunités n'ont pas pu être chargées.",
+    "kicker": "Registre · périmètres officiels de data.gov.il",
+    "lede": "Chaque appartement est rattaché à son périmètre officiel de renouvellement urbain et noté sur 100 selon la distance réelle qui sépare le projet des nouvelles clés.",
+    "onFile": "Opportunités au registre",
+    "columns": {
+      "deal": "Ville",
+      "score": "Score /100",
+      "multiplier": "Densité",
+      "permits": "Permis",
+      "keys": "Clés dans"
+    },
+    "seeProjects": "Voir les projets déjà en chantier"
+  },
+  "tiers": {
+    "A": "Travaux / Permis délivrés",
+    "B": "Procédure avancée",
+    "C": "Phase initiale / Voie municipale",
+    "D": "Risque élevé / Spéculatif",
+    "label": "Niveau {tier}"
+  },
+  "deal": {
+    "score": "Score d'avancement",
+    "scoreOutOf": "{score} sur 100",
+    "timeToKeys": "Délai estimé avant remise des clés",
+    "years": "{range} ans",
+    "price": "Prix demandé",
+    "multiplier": "Multiplicateur de densité",
+    "multiplierHelp": "Logements prévus divisés par logements existants. Plus il est élevé, plus le projet est en général viable pour un promoteur.",
+    "permits": "Permis de construire",
+    "permitsHelp": "Part des logements prévus qui disposent déjà d'un permis de construire.",
+    "unknown": "Non publié",
+    "underOffer": "Offre en cours",
+    "view": "Voir l'opportunité",
+    "cityDeal": "Appartement à {city}",
+    "facts": "Le bien",
+    "neighborhood": "Quartier",
+    "rooms": "Pièces",
+    "currentSqm": "Surface actuelle",
+    "addedSqm": "Surface supplémentaire attendue",
+    "sqm": "{n} m²",
+    "addedHelp": "Suppose une pièce sécurisée (mamad) et un balcon inclus. La surface finale dépend du contrat signé avec le promoteur.",
+    "rent": "Loyer mensuel actuel",
+    "buildingYear": "Année de construction",
+    "gush": "Gush (bloc)",
+    "helka": "Helka (parcelle)",
+    "notes": "Notes de vérification",
+    "complex": "Données publiques sur le périmètre",
+    "noComplex": "Ce bien se trouve hors de tout périmètre officiel de renouvellement urbain. Tout projet y est purement spéculatif.",
+    "complexId": "Numéro du périmètre",
+    "complexName": "Nom du périmètre",
+    "status": "Statut d'urbanisme",
+    "track": "Voie d'initiative",
+    "plan": "Numéro de plan (Taba)",
+    "existingUnits": "Logements existants",
+    "proposedUnits": "Logements prévus",
+    "permitsIssued": "Logements avec permis",
+    "declared": "Déclaré en",
+    "statusChanged": "Dernier changement de statut",
+    "synced": "Dernière synchronisation",
+    "openMavat": "Ouvrir le plan sur Mavat",
+    "openMap": "Ouvrir la carte sur GovMap",
+    "notFound": "Cette opportunité n'est plus disponible.",
+    "fileNo": "Dossier n° {id}",
+    "sections": {
+      "property": "Le bien",
+      "complex": "Le périmètre",
+      "score": "Le score",
+      "simulator": "Simulateur",
+      "next": "Étapes suivantes",
+      "realProjects": "Projets réels"
+    }
+  },
+  "statuses": {
+    "execution": "En cours de réalisation",
+    "approved_taba": "Plan approuvé",
+    "deposited": "Plan déposé, ouvert aux objections",
+    "in_planning": "Procédure d'urbanisme en cours",
+    "early_planning": "Planification initiale",
+    "unlisted": "Non répertorié"
+  },
+  "tracks": {
+    "taxation": "Voie fiscale (initiative du promoteur)",
+    "municipal": "Voie municipale (initiative des autorités)",
+    "unlisted": "Non déclaré"
+  },
+  "flags": {
+    "ZOMBIE_PROJECT_WARNING": {
+      "label": "Projet enlisé",
+      "text": "Déclaré il y a plus de 7 ans et toujours sans aucun permis de construire."
+    },
+    "POSSIBLY_COMPLETED": {
+      "label": "Stade des travaux à vérifier",
+      "text": "Selon les données officielles, les permis sont délivrés mais aucun chantier n'est en cours. Une partie du périmètre est peut-être déjà construite."
+    },
+    "DECLARATION_DATE_MISSING": {
+      "label": "Date de déclaration absente",
+      "text": "Les données publiques ne donnent pas de date de déclaration. Impossible de savoir si le projet est enlisé."
+    },
+    "UNITS_DATA_MISSING": {
+      "label": "Nombre de logements incomplet",
+      "text": "Le nombre de logements manque dans les données publiques. Les points correspondants ne sont pas attribués."
+    },
+    "OUTSIDE_OFFICIAL_COMPLEX": {
+      "label": "Hors périmètre officiel",
+      "text": "Aucun projet officiel de renouvellement ne couvre ce bien."
+    },
+    "DELISTED_FROM_SOURCE": {
+      "label": "Retiré des données publiques",
+      "text": "Ce périmètre n'apparaît plus dans les données publiques. Il a pu être annulé, fusionné ou achevé."
+    },
+    "ADJACENT_TO_ACTIVE_COMPLEX": {
+      "label": "Voisin d'un périmètre actif",
+      "text": "La proximité d'un projet ne donne aucun droit d'y participer."
+    }
+  },
+  "access": {
+    "signInTitle": "Connectez-vous pour ouvrir le dossier complet",
+    "signInText": "Le quartier, les références Gush/Helka, les données publiques, le détail du score et le simulateur de coûts sont réservés aux membres ayant pris connaissance des risques.",
+    "signIn": "Se connecter ou créer un compte",
+    "waiverTitle": "Prenez d'abord connaissance des risques",
+    "waiverText": "Le dossier complet s'ouvre après confirmation que vous comprenez les risques du Pinui-Binui.",
+    "waiverOpen": "Lire les risques",
+    "memberTitle": "Réservé aux membres",
+    "memberText": "Vous avez pris connaissance des risques. Le dossier complet est réservé aux membres, et chaque accès est examiné par notre équipe.",
+    "memberRequest": "Demander l'accès",
+    "memberRequested": "Demande reçue. Nous vous écrirons par e-mail.",
+    "kicker": "Dossier réservé · 3 étapes",
+    "steps": {
+      "signIn": "Connexion",
+      "waiver": "Accepter les risques",
+      "member": "Adhésion"
+    }
+  },
+  "waiver": {
+    "title": "Avant d'ouvrir ce dossier",
+    "intro": "Veuillez lire et confirmer chaque point. Nous enregistrons la date, l'heure et la version de votre confirmation.",
+    "bullets": {
+      "illiquidHighRisk": "Je comprends que le Pinui-Binui est un placement illiquide et très risqué, qui peut immobiliser mon capital pendant 7 à 15 ans.",
+      "timelinesSlip": "Je comprends que les délais sont souvent dépassés et que des projets peuvent s'enliser ou être annulés.",
+      "noAdvice": "Je comprends que cette plateforme regroupe des données publiques et ne fournit aucun conseil juridique ou financier."
+    },
+    "advice": "Faites vérifier tout bien par un avocat israélien indépendant avant de signer ou de payer quoi que ce soit.",
+    "accept": "Je reconnais ces risques",
+    "later": "Plus tard",
+    "version": "Version {version}",
+    "kicker": "Reconnaissance des risques"
+  },
+  "breakdown": {
+    "title": "Comment le score est calculé",
+    "intro": "Chaque point résulte d'une formule fixe appliquée aux données publiques. Le score mesure l'avancement, pas la rentabilité.",
+    "statutory": "Statut d'urbanisme",
+    "permits": "Permis de construire",
+    "multiplier": "Viabilité pour le promoteur",
+    "track": "Voie d'initiative",
+    "friction": "Coordination des propriétaires",
+    "stagnationPenalty": "Pénalité d'enlisement",
+    "total": "Total",
+    "points": "{points} / {max}",
+    "help": {
+      "statutory": "Avancement du plan dans la procédure d'urbanisme israélienne.",
+      "permits": "Part des logements prévus disposant d'un permis de construire.",
+      "multiplier": "Logements prévus par logement existant. En dessous de 3,2, le financement est souvent difficile.",
+      "track": "Les projets portés par un promoteur avancent en général plus vite que ceux portés par les autorités.",
+      "friction": "Moins il y a de logements existants, moins il y a de propriétaires à mettre d'accord.",
+      "stagnationPenalty": "Moins 15 points si le projet a été déclaré il y a plus de 7 ans et n'a aucun permis."
+    }
+  },
+  "calc": {
+    "title": "Simulateur de coûts et d'horizon pour acheteur étranger",
+    "intro": "Pour les acheteurs non-résidents d'Israël. Modifiez chaque chiffre. Les résultats illustrent vos hypothèses et ne sont pas des prévisions.",
+    "inputs": "Vos chiffres",
+    "price": "Prix d'achat (NIS)",
+    "rent": "Loyer mensuel (NIS)",
+    "ltv": "Part financée par emprunt : {value}",
+    "ltvHelp": "Pour les non-résidents, les banques israéliennes sont limitées à 50 % de la valeur du bien.",
+    "aliyah": "Alyah prévue dans les 24 mois",
+    "aliyahHelp": "Un acheteur qui devient résident israélien dans un délai d'environ 24 mois peut bénéficier d'une taxe d'acquisition réduite. Des conditions s'appliquent : consultez un avocat fiscaliste avant d'y compter.",
+    "advanced": "Hypothèses",
+    "mortgageRate": "Taux d'emprunt (% par an)",
+    "mortgageYears": "Durée de l'emprunt (années)",
+    "appreciationRate": "Hausse des prix (% par an)",
+    "inflationRate": "Inflation (% par an)",
+    "newBuildPremium": "Prime au m² du neuf (%)",
+    "vacancyRate": "Vacance (% du loyer)",
+    "managementRate": "Gestion (% du loyer)",
+    "maintenanceRate": "Entretien (% du loyer)",
+    "upfront": "Fonds nécessaires à l'achat",
+    "downPayment": "Apport",
+    "purchaseTax": "Taxe d'acquisition (Mas Rechisha), {rate}",
+    "purchaseTaxHelp": "Les non-résidents paient 8 % dès le premier shekel, sans tranche exonérée.",
+    "legal": "Frais juridiques et de clôture (1,75 %)",
+    "vat": "TVA sur les frais (18 %)",
+    "total": "Total des fonds nécessaires",
+    "loan": "Emprunt (Mashkanta)",
+    "payment": "Mensualité d'emprunt",
+    "aliyahSaving": "Économie possible en cas d'Alyah : {amount}. Elle n'est pas déduite ci-dessus, car elle dépend de votre installation.",
+    "interim": "Pendant l'attente",
+    "grossRent": "Loyer annuel brut",
+    "costs": "Vacance, gestion et entretien",
+    "rentalTax": "Impôt sur les loyers (forfait de 10 %)",
+    "netRent": "Loyer annuel net",
+    "netYield": "Rendement net sur coût total",
+    "netYieldHelp": "Loyer net divisé par le prix, la taxe d'acquisition et les frais, avant remboursement de l'emprunt.",
+    "cashFlow": "Trésorerie annuelle après emprunt",
+    "cashFlowNegative": "Vous devriez ajouter des fonds chaque année pour couvrir l'emprunt.",
+    "exit": "Si vous vendez après…",
+    "exitYears": "{n} ans",
+    "scenarioDelivered": "Nouvel appartement livré",
+    "scenarioStalled": "Le projet n'aboutit jamais",
+    "scenarioHelp": "Le second cas suppose la vente de l'ancien appartement en l'état, sans surface supplémentaire ni prime du neuf.",
+    "salePrice": "Valeur de vente",
+    "sellingCosts": "Frais de vente",
+    "capitalGains": "Impôt sur la plus-value (Mas Shevach), 25 %",
+    "capitalGainsHelp": "Calculé sur la plus-value réelle : valeur de vente moins les frais de vente et vos coûts d'achat corrigés de l'inflation.",
+    "loanBalance": "Emprunt restant à rembourser",
+    "netProceeds": "Fonds après la vente",
+    "interimTotal": "Trésorerie pendant l'attente",
+    "netProfit": "Résultat net",
+    "annualReturn": "Rendement annuel sur fonds investis",
+    "disclaimer": "Paramètres fiscaux saisis le {date}. Ils évoluent, et votre pays de résidence peut aussi vous imposer. Le loyer est supposé se poursuivre pendant les travaux, ce qui dépend du contrat avec le promoteur. Ceci n'est pas un conseil fiscal, juridique ou financier.",
+    "ltvShort": "Part financée par emprunt"
+  },
+  "cta": {
+    "title": "Vérifiez avant de vous engager",
+    "due_diligence_pack": {
+      "title": "Commander le dossier complet de vérification juridique et Tabu",
+      "text": "Propriété, hypothèques, dossier d'urbanisme et état des signatures, analysés et expliqués dans votre langue. De 1 500 $ à 2 500 $ selon l'étendue."
+    },
+    "interim_property_management": {
+      "title": "Estimer la gestion locative pendant l'attente (à distance, sans contrainte)",
+      "text": "Locataires, réparations et encaissement des loyers pendant les 5 à 10 ans d'attente."
+    },
+    "partner_intro": {
+      "title": "Être mis en relation avec un avocat et un courtier en prêt israéliens bilingues et vérifiés",
+      "text": "Des professionnels indépendants qui travaillent en français ou en anglais. Vous les choisissez et les mandatez directement."
+    },
+    "phone": "Téléphone (facultatif)",
+    "message": "Des précisions à nous donner ? (facultatif)",
+    "send": "Envoyer la demande",
+    "sent": "Demande reçue. Nous vous répondrons par e-mail.",
+    "already": "Vous avez déjà envoyé cette demande. Nous vous répondrons par e-mail.",
+    "consent": "Ces informations servent uniquement à répondre à votre demande. L'envoi ne vous engage à rien.",
+    "request": "Demander"
+  },
+  "auth": {
+    "signInTitle": "Connexion",
+    "registerTitle": "Créer un compte",
+    "forgotTitle": "Choisir un nouveau mot de passe",
+    "shared": "Vous utilisez déjà GTI Property ? Connectez-vous avec le même compte.",
+    "name": "Nom complet",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "passwordHint": "8 caractères minimum",
+    "signIn": "Se connecter",
+    "register": "Créer le compte",
+    "sendLink": "M'envoyer un lien",
+    "linkSent": "Si un compte existe pour cette adresse, un lien vient d'être envoyé. Il est valable 1 heure.",
+    "toRegister": "Nouveau ici ? Créer un compte",
+    "toSignIn": "Déjà inscrit ? Se connecter",
+    "forgot": "Mot de passe oublié ?",
+    "or": "ou",
+    "setPassword": "Enregistrer le mot de passe",
+    "passwordSaved": "Votre mot de passe est enregistré. Vous pouvez vous connecter.",
+    "badLink": "Ce lien est incomplet. Demandez-en un nouveau.",
+    "panelKicker": "Données publiques · renouvellement urbain en Israël",
+    "panelTitle": "Lisez le dossier d'urbanisme avant d'acheter",
+    "panelPoints": {
+      "p1": "Chaque périmètre officiel, synchronisé chaque jour depuis data.gov.il",
+      "p2": "Un score de maturité sur 100, chaque point expliqué",
+      "p3": "Taxes et délais pour acheteur étranger, en euros, dollars ou shekels"
+    }
+  },
+  "admin": {
+    "title": "Gestion des opportunités",
+    "deals": "Opportunités",
+    "investors": "Investisseurs et demandes",
+    "new": "Nouvelle opportunité",
+    "edit": "Modifier l'opportunité",
+    "empty": "Aucune opportunité pour le moment.",
+    "columns": {
+      "deal": "Bien",
+      "price": "Prix",
+      "score": "Score",
+      "status": "Statut",
+      "visibility": "Visibilité",
+      "updated": "Mis à jour"
+    },
+    "dealStatus": {
+      "active": "Active",
+      "under_offer": "Offre en cours",
+      "archived": "Archivée"
+    },
+    "visibility": {
+      "public": "Visible par les investisseurs",
+      "over_price_cap": "Masquée : plus de 1 500 000 ₪",
+      "completion_unverified": "Masquée : stade des travaux non confirmé",
+      "archived": "Archivée"
+    },
+    "archive": "Archiver",
+    "archiveConfirm": "Confirmer l'archivage",
+    "sync": {
+      "title": "Données publiques (data.gov.il)",
+      "start": "Synchroniser",
+      "running": "Synchronisation en cours…",
+      "never_run": "Aucune synchronisation effectuée.",
+      "succeeded": "Dernière synchronisation le {date} : {total} périmètres, {changed} changements de statut, {skipped} lignes illisibles ignorées.",
+      "failed": "La dernière synchronisation a échoué : {error}"
+    },
+    "form": {
+      "property": "Le bien",
+      "city": "Ville",
+      "chooseCity": "Choisir une ville",
+      "neighborhood": "Quartier",
+      "askingPriceNis": "Prix demandé (NIS)",
+      "rooms": "Pièces",
+      "currentSqm": "Surface actuelle (m²)",
+      "expectedAddedSqm": "Surface supplémentaire attendue (m²)",
+      "currentMonthlyRentNis": "Loyer mensuel actuel (NIS)",
+      "buildingYear": "Année de construction",
+      "gush": "Gush",
+      "helka": "Helka",
+      "status": "Statut",
+      "isAdjacentToActiveComplex": "Voisin d'un périmètre actif",
+      "notesEn": "Notes de vérification (anglais)",
+      "notesFr": "Notes de vérification (français)",
+      "complex": "Périmètre officiel",
+      "complexSearch": "Rechercher par nom, ville, plan ou numéro de périmètre",
+      "complexNone": "Aucun périmètre lié. Le bien sera publié en niveau D, spéculatif.",
+      "unlink": "Dissocier",
+      "noResults": "Aucun périmètre trouvé.",
+      "moreResults": "{shown} résultats affichés sur {total}. Précisez votre recherche.",
+      "markDeposited": "Marquer le plan comme déposé",
+      "depositedHelp": "Les données publiques n'indiquent pas cette étape. Vérifiez d'abord sur Mavat. Cela s'applique à tous les biens du périmètre et prend fin quand le statut officiel évolue.",
+      "completionVerified": "J'ai vérifié que ce bien n'a pas encore été reconstruit",
+      "completionHelp": "Les permis de ce périmètre sont délivrés : il est peut-être déjà construit. Confirmez avant de publier.",
+      "preview": "Score en direct",
+      "previewEmpty": "Renseignez la ville, le prix, les pièces, la surface et le loyer pour voir le score.",
+      "publish": "Publier",
+      "invalid": "Vérifiez ce champ"
+    },
+    "people": {
+      "membership": "Adhésion",
+      "member": "Membre",
+      "grant": "Donner l'accès",
+      "revoke": "Retirer l'accès",
+      "lastSeen": "Dernière connexion",
+      "none": "Personne ne s'est encore connecté.",
+      "leads": "Demandes",
+      "noLeads": "Aucune demande pour le moment.",
+      "emailFailed": "L'e-mail de notification n'a pas été envoyé",
+      "admin": "Admin",
+      "project": "projet réel"
+    },
+    "services": {
+      "due_diligence_pack": "Dossier de vérification",
+      "interim_property_management": "Gestion locative",
+      "partner_intro": "Mise en relation avocat / prêt",
+      "membership_access": "Accès membre",
+      "project_info": "Informations sur un projet réel"
+    }
+  },
+  "errors": {
+    "generic": "Une erreur est survenue. Veuillez réessayer.",
+    "NETWORK": "Le serveur est injoignable. Vérifiez votre connexion.",
+    "UNAUTHENTICATED": "Votre session a expiré. Reconnectez-vous.",
+    "INVALID_CREDENTIALS": "L'e-mail ou le mot de passe est incorrect.",
+    "EMAIL_EXISTS": "Un compte existe déjà pour cet e-mail. Connectez-vous.",
+    "PASSWORD_SETUP_REQUIRED": "Ce compte n'a pas encore de mot de passe. Utilisez Google ou demandez un lien pour en créer un.",
+    "INVALID_EMAIL": "Saisissez une adresse e-mail valide.",
+    "WEAK_PASSWORD": "Utilisez entre 8 et 200 caractères.",
+    "INVALID_GOOGLE_TOKEN": "La connexion Google a échoué. Veuillez réessayer.",
+    "INVALID_RESET_LINK": "Ce lien est invalide ou a expiré. Demandez-en un nouveau.",
+    "WAIVER_VERSION_OUTDATED": "Le texte sur les risques a changé. Rechargez la page et relisez-le.",
+    "VALIDATION_ERROR": "Certains champs sont à corriger.",
+    "COMPLETION_UNVERIFIED": "Confirmez que ce bien n'a pas encore été reconstruit avant de publier.",
+    "OVERRIDE_NOT_APPLICABLE": "Seul un périmètre en procédure d'urbanisme peut être marqué comme déposé.",
+    "CONFLICT": "Cet élément a été modifié entre-temps. Rechargez et réessayez.",
+    "NOT_FOUND": "Cet élément n'existe plus."
+  },
+  "projects": {
+    "kicker": "Exemples concrets · données publiques",
+    "title": "Des projets déjà en chantier",
+    "lede": "Avant d'acheter, regardez la réalité. Voici les périmètres officiels de renouvellement urbain en chantier ou dont les permis sont délivrés. Ouvrez-les sur la carte, puis consultez leur dossier d'urbanisme officiel.",
+    "stageLabel": "Étape",
+    "stage": {
+      "execution": "En chantier",
+      "post_permit": "Permis délivrés"
+    },
+    "stageHelp": {
+      "execution": "Le ministère de la Construction et du Logement indique que ces périmètres sont en cours de réalisation.",
+      "post_permit": "Les permis sont délivrés mais le ministère n'indique pas de chantier. Beaucoup sont déjà construits et habités, ce qui montre à quoi ressemble un projet terminé. Certains ont pu s'enliser."
+    },
+    "count": "Aucun projet | 1 projet | {count} projets",
+    "listLabel": "Projets",
+    "empty": "Aucun projet ne correspond à ces filtres.",
+    "complexNo": "Périmètre {id}",
+    "apartments": "logements",
+    "onMap": "Sur la carte",
+    "mapTitle": "Carte de {name}",
+    "consent": "La carte est fournie par Google, qui peut déposer des cookies sur votre appareil.",
+    "showMap": "Afficher la carte",
+    "placement": "Google situe le périmètre d'après son nom et sa ville : le repère peut être approximatif. Le contour officiel figure sur GovMap.",
+    "facts": {
+      "units": "Logements actuels → prévus",
+      "permits": "Avec permis",
+      "years": "Déclaré → approuvé",
+      "yearsHelp": "Année de déclaration du périmètre, puis année d’entrée en vigueur du plan"
+    },
+    "links": {
+      "mavat": "Dossier d'urbanisme officiel",
+      "mavatHelp": "Plans, perspectives, décisions et documents sur le site de l'Administration israélienne de l'urbanisme (en hébreu)",
+      "govmap": "Contour officiel",
+      "govmapHelp": "Le périmètre tracé sur la carte gouvernementale GovMap",
+      "google": "Ouvrir dans Google Maps",
+      "googleHelp": "Street View, photos et environs"
+    },
+    "inCityIntro": "Périmètres officiels à {city} en chantier ou dont les permis sont délivrés.",
+    "noneInCity": "Aucun périmètre de cette ville n'est encore en chantier ni doté de ses permis.",
+    "seeAllInCity": "Tous les projets réels de cette ville ({count})",
+    "contact": {
+      "title": "Envie d’en savoir plus sur ce projet ?",
+      "text": "Dites-nous ce que vous voulez savoir : qui est le promoteur, le calendrier, si des appartements sont à vendre à proximité. Notre équipe se renseigne et vous répond en français ou en anglais.",
+      "button": "Me contacter sur ce projet",
+      "signIn": "Vous devrez d’abord vous connecter ou créer un compte gratuit, pour que nous puissions vous répondre.",
+      "as": "Nous répondrons à {email}.",
+      "placeholder": "Par exemple : qui est le promoteur, et des appartements de ce périmètre sont-ils à vendre ?",
+      "sent": "Demande reçue. Nous vous écrirons par e-mail.",
+      "already": "Vous avez déjà posé une question sur ce projet. Nous vous écrirons par e-mail."
+    },
+    "developer": {
+      "title": "Identifier vous-même le promoteur",
+      "mavat": "Ouvrez le dossier d’urbanisme officiel. Les documents du plan indiquent les parties au plan, en général l’initiateur (יזם), le demandeur et l’urbaniste.",
+      "sign": "En Israël, un chantier doit afficher un panneau indiquant le promoteur et l’entreprise. On peut souvent le lire dans Street View.",
+      "city": "Interrogez le service de renouvellement urbain de la ville. Il suit chaque périmètre de son territoire et sait qui le porte.",
+      "note": "Les promoteurs vendent les logements neufs en direct ou par des agents. Nous ne sommes pas agent immobilier agréé."
+    }
+  }
+}

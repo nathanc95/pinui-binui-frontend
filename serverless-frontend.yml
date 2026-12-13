@@ -1,0 +1,67 @@
+# Private S3 bucket behind CloudFront. Creates only new resources and uses the default
+# *.cloudfront.net address; add an alias and ACM certificate when you choose a domain.
+service: pinui-binui-app
+frameworkVersion: ">=4.0.0"
+
+provider:
+  name: aws
+  region: eu-west-1
+  stage: ${opt:stage, "dev"}
+
+resources:
+  Resources:
+    SiteBucket:
+      Type: AWS::S3::Bucket
+      Properties:
+        PublicAccessBlockConfiguration:
+          BlockPublicAcls: true
+          BlockPublicPolicy: true
+          IgnorePublicAcls: true
+          RestrictPublicBuckets: true
+    OriginAccessControl:
+      Type: AWS::CloudFront::OriginAccessControl
+      Properties:
+        OriginAccessControlConfig:
+          Name: pinui-binui-app-${sls:stage}
+          SigningProtocol: sigv4
+          SigningBehavior: always
+          OriginAccessControlOriginType: s3
+    SiteBucketPolicy:
+      Type: AWS::S3::BucketPolicy
+      Properties:
+        Bucket: !Ref SiteBucket
+        PolicyDocument:
+          Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Principal: { Service: cloudfront.amazonaws.com }
+              Action: s3:GetObject
+              Resource: !Sub "${SiteBucket.Arn}/*"
+              Condition:
+                StringEquals:
+                  AWS:SourceArn: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}"
+    Distribution:
+      Type: AWS::CloudFront::Distribution
+      Properties:
+        DistributionConfig:
+          Enabled: true
+          Comment: pinui-binui-app-${sls:stage}
+          DefaultRootObject: index.html
+          Origins:
+            - Id: site
+              DomainName: !GetAtt SiteBucket.RegionalDomainName
+              S3OriginConfig: {}
+              OriginAccessControlId: !GetAtt OriginAccessControl.Id
+          DefaultCacheBehavior:
+            TargetOriginId: site
+            ViewerProtocolPolicy: redirect-to-https
+            Compress: true
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6 # AWS managed: CachingOptimized
+            ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03 # AWS managed: SecurityHeadersPolicy
+          CustomErrorResponses: # client-side routes fall back to index.html
+            - { ErrorCode: 403, ResponseCode: 200, ResponsePagePath: /index.html, ErrorCachingMinTTL: 0 }
+            - { ErrorCode: 404, ResponseCode: 200, ResponsePagePath: /index.html, ErrorCachingMinTTL: 0 }
+  Outputs:
+    SiteBucketName: { Value: !Ref SiteBucket }
+    DistributionId: { Value: !Ref Distribution }
+    SiteUrl: { Value: !Sub "https://${Distribution.DomainName}" }

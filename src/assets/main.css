@@ -1,0 +1,120 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+
+/*
+ * "The planning file": stone paper, black ink, a highlighter accent, hairline rules.
+ * Headlines use Archivo condensed, every figure uses Plex Mono, like a ledger.
+ */
+
+/* Neither font draws the shekel sign; take that one character from a system font. */
+@font-face {
+  font-family: 'Shekel';
+  src: local('Arial'), local('Helvetica'), local('Segoe UI');
+  unicode-range: U+20AA;
+}
+
+@theme {
+  --font-sans: 'Shekel', 'Archivo Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Shekel', 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-paper: #f1ede4;
+  --color-sheet: #f8f6f1;
+  --color-ink: #16140f;
+  --color-muted: #5c574c;
+  --color-line: #d4cdbd;
+  --color-rule: #16140f;
+  --color-mark: #f2c230;
+  --color-mark-soft: #f8e6ad;
+
+  --color-tier-a: #2d6a45;
+  --color-tier-b: #28508a;
+  --color-tier-c: #8a5d00;
+  --color-tier-d: #b0341a;
+
+  /* kept so older class names keep working */
+  --color-brand: #16140f;
+  --color-brand-soft: #f8e6ad;
+}
+
+@layer base {
+  html { font-stretch: 100%; }
+  body {
+    @apply bg-paper text-ink antialiased;
+    font-feature-settings: 'ss01';
+  }
+  button, summary, select, label:has(input[type='checkbox']) { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-mark); outline-offset: 2px; box-shadow: 0 0 0 5px var(--color-ink); }
+  h1, h2, h3 { text-wrap: balance; }
+  ::selection { background: var(--color-mark); color: var(--color-ink); }
+  input[type='checkbox'], input[type='range'] { accent-color: var(--color-ink); }
+}
+
+@layer components {
+  /* Display type: condensed capitals, like site signage and plan title blocks */
+  .display { font-stretch: 68%; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; line-height: 0.92; }
+  .kicker { @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted; }
+  .num { @apply font-mono tabular-nums; letter-spacing: -0.02em; }
+
+  /* A section opens with a heavy rule, a file number and a title */
+  .sheet { @apply border-t-2 border-rule bg-sheet; }
+  .card { @apply border border-line bg-sheet; }
+  .rule { @apply border-t border-line; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border border-ink bg-transparent px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-mark disabled:opacity-40 disabled:hover:bg-transparent;
+  }
+  .btn-primary { @apply bg-ink text-paper hover:bg-mark hover:text-ink disabled:hover:bg-ink disabled:hover:text-paper; }
+
+  .field { @apply block font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted; }
+  .input {
+    @apply mt-1.5 block w-full border border-ink/50 bg-sheet px-3 py-2 font-sans text-base font-normal normal-case tracking-normal text-ink sm:text-sm;
+  }
+  .input:hover { @apply border-ink; }
+  .input[aria-invalid='true'] { @apply border-2 border-tier-d; }
+  .help { @apply text-xs leading-relaxed text-muted; }
+
+  .notice-error { @apply border-l-4 border-tier-d bg-tier-d/8 px-3 py-2 text-sm text-tier-d; }
+  .notice-ok { @apply border-l-4 border-tier-a bg-tier-a/8 px-3 py-2 text-sm text-tier-a; }
+
+  /* Links look marked up with a highlighter on hover */
+  .link {
+    @apply font-medium text-ink underline decoration-ink/40 decoration-1 underline-offset-[3px] hover:bg-mark hover:decoration-ink;
+  }
+
+  /* Construction-site hazard edge, used only for the risk notice */
+  .hazard {
+    background-image: repeating-linear-gradient(-45deg, var(--color-ink) 0 7px, var(--color-mark) 7px 14px);
+  }
+
+  /* Faint drafting grid behind page headers */
+  .drafting {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-ink) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-ink) 6%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .drafting-dark {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-paper) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-paper) 7%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* The simulator's inputs sit on a dark console */
+  .console { @apply bg-ink text-paper; }
+  .console .field { @apply text-paper/65; }
+  .console .help { @apply text-paper/60; }
+  .console .input { @apply border-paper/30 bg-white/5 text-paper hover:border-paper; }
+  .console input[type='checkbox'], .console input[type='range'] { accent-color: var(--color-mark); }
+
+  /* Ledger line: label, dotted leader, amount */
+  .leader { @apply flex items-baseline gap-2; }
+  .leader > :first-child { flex: 0 1 auto; min-width: 0; }
+  .leader::after { content: ''; order: 1; flex: 1; border-bottom: 1px dotted color-mix(in oklab, var(--color-ink) 35%, transparent); transform: translateY(-0.25em); }
+  .leader > :last-child { order: 2; }
+}

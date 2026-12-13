@@ -1,0 +1,478 @@
+{
+  "app": {
+    "name": "Pinui-Binui Intelligence",
+    "tagline": "Public data on Israeli urban renewal",
+    "nav": {
+      "deals": "Deals",
+      "admin": "Admin",
+      "signIn": "Sign in",
+      "signOut": "Sign out",
+      "projects": "Real projects"
+    },
+    "language": "Language",
+    "currency": "Currency",
+    "fxNote": "Indicative rates of {date}: $1 = ₪{usd}, €1 = ₪{eur}",
+    "footer": "Data intelligence and property-management platform. Not a licensed Israeli real estate broker (Metavech), law firm or financial adviser. Government data comes from data.gov.il and may be late, incomplete or wrong. Nothing here is an offer, a recommendation or a promise of any result.",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "save": "Save",
+    "cancel": "Cancel",
+    "back": "Back to deals"
+  },
+  "banner": {
+    "title": "Long-term, illiquid and high-risk",
+    "text": "Pinui-Binui apartments under ₪1,500,000 are typically 7 to 12+ year investments, mostly in growth cities outside the centre: Haifa, Beersheba, Ashkelon, Lod, Ramla and Hadera. Projects often slip, and some are cancelled. Only use money you can leave untouched for a decade or more."
+  },
+  "filters": {
+    "title": "Filter deals",
+    "tier": "Risk tier",
+    "maxPrice": "Maximum price (NIS)",
+    "city": "City",
+    "allCities": "All cities",
+    "minScore": "Minimum readiness score: {score}",
+    "reset": "Reset filters",
+    "minScoreLabel": "Minimum score",
+    "tierShort": "Tier"
+  },
+  "list": {
+    "title": "Urban renewal deals under ₪1.5M",
+    "count": "No deals | 1 deal | {count} deals",
+    "empty": "No deal matches these filters. Widen the price, tier or score.",
+    "error": "The deals could not be loaded.",
+    "kicker": "Register · official complexes from data.gov.il",
+    "lede": "Every apartment is matched to its official urban renewal complex and scored out of 100 on how far the project really is from new keys.",
+    "onFile": "Deals on file",
+    "columns": {
+      "deal": "City",
+      "score": "Score /100",
+      "multiplier": "Density",
+      "permits": "Permits",
+      "keys": "Keys in"
+    },
+    "seeProjects": "See projects already being built"
+  },
+  "tiers": {
+    "A": "Execution / Permitted",
+    "B": "Advanced Statutory",
+    "C": "Early / Municipal Track",
+    "D": "High-Risk / Speculative",
+    "label": "Tier {tier}"
+  },
+  "deal": {
+    "score": "Readiness score",
+    "scoreOutOf": "{score} out of 100",
+    "timeToKeys": "Estimated time to keys",
+    "years": "{range} years",
+    "price": "Asking price",
+    "multiplier": "Density multiplier",
+    "multiplierHelp": "Planned apartments divided by existing apartments. Higher usually means the project is more viable for a developer.",
+    "permits": "Building permits",
+    "permitsHelp": "Share of the planned apartments that already have a building permit.",
+    "unknown": "Not published",
+    "underOffer": "Under offer",
+    "view": "View deal",
+    "cityDeal": "Apartment in {city}",
+    "facts": "Property",
+    "neighborhood": "Neighbourhood",
+    "rooms": "Rooms",
+    "currentSqm": "Current area",
+    "addedSqm": "Expected added area",
+    "sqm": "{n} m²",
+    "addedHelp": "Assumes a safe room (mamad) and balcony are included. The final area depends on the signed developer agreement.",
+    "rent": "Current monthly rent",
+    "buildingYear": "Built in",
+    "gush": "Gush (block)",
+    "helka": "Helka (parcel)",
+    "notes": "Due diligence notes",
+    "complex": "Government data on the complex",
+    "noComplex": "This property is outside every official urban renewal complex. Any renewal here is speculation.",
+    "complexId": "Complex number",
+    "complexName": "Complex name",
+    "status": "Planning status",
+    "track": "Initiation track",
+    "plan": "Plan number (Taba)",
+    "existingUnits": "Existing apartments",
+    "proposedUnits": "Planned apartments",
+    "permitsIssued": "Apartments with permits",
+    "declared": "Declared in",
+    "statusChanged": "Status last changed",
+    "synced": "Last synced",
+    "openMavat": "Open the plan on Mavat",
+    "openMap": "Open the map on GovMap",
+    "notFound": "This deal is no longer available.",
+    "fileNo": "File № {id}",
+    "sections": {
+      "property": "Property",
+      "complex": "Complex",
+      "score": "Score",
+      "simulator": "Simulator",
+      "next": "Next steps",
+      "realProjects": "Real projects"
+    }
+  },
+  "statuses": {
+    "execution": "In execution",
+    "approved_taba": "Plan approved",
+    "deposited": "Plan deposited for objections",
+    "in_planning": "In statutory planning",
+    "early_planning": "Early planning",
+    "unlisted": "Not listed"
+  },
+  "tracks": {
+    "taxation": "Taxation track (developer-led)",
+    "municipal": "Municipal track (authority-led)",
+    "unlisted": "Not declared"
+  },
+  "flags": {
+    "ZOMBIE_PROJECT_WARNING": {
+      "label": "Stalled project",
+      "text": "Declared more than 7 years ago and still without a single building permit."
+    },
+    "POSSIBLY_COMPLETED": {
+      "label": "Check construction stage",
+      "text": "Official data shows permitting finished but no active construction. Part of this complex may already be built."
+    },
+    "DECLARATION_DATE_MISSING": {
+      "label": "No declaration date",
+      "text": "The government dataset has no declaration date, so we cannot tell whether this project has stalled."
+    },
+    "UNITS_DATA_MISSING": {
+      "label": "Incomplete unit data",
+      "text": "Apartment counts are missing from the government dataset. The related points are withheld."
+    },
+    "OUTSIDE_OFFICIAL_COMPLEX": {
+      "label": "Outside official complexes",
+      "text": "No official renewal project covers this property."
+    },
+    "DELISTED_FROM_SOURCE": {
+      "label": "Removed from the dataset",
+      "text": "This complex no longer appears in the government dataset. It may have been cancelled, merged or finished."
+    },
+    "ADJACENT_TO_ACTIVE_COMPLEX": {
+      "label": "Next to an active complex",
+      "text": "Being close to a project gives no right to take part in it."
+    }
+  },
+  "access": {
+    "signInTitle": "Sign in to open the full dossier",
+    "signInText": "The neighbourhood, Gush/Helka, government metrics, score breakdown and cost simulator are reserved for members who have acknowledged the risks.",
+    "signIn": "Sign in or create an account",
+    "waiverTitle": "Read and acknowledge the risks first",
+    "waiverText": "The full dossier opens after you confirm that you understand the risks of Pinui-Binui.",
+    "waiverOpen": "Read the risks",
+    "memberTitle": "Membership required",
+    "memberText": "You have acknowledged the risks. The full dossier is reserved for members, and access is reviewed by our team.",
+    "memberRequest": "Request access",
+    "memberRequested": "Request received. We will email you.",
+    "kicker": "Restricted dossier · 3 steps",
+    "steps": {
+      "signIn": "Sign in",
+      "waiver": "Acknowledge the risks",
+      "member": "Membership"
+    }
+  },
+  "waiver": {
+    "title": "Before you open this dossier",
+    "intro": "Please read and confirm each statement. We record the date, time and version of your acknowledgement.",
+    "bullets": {
+      "illiquidHighRisk": "I understand that Pinui-Binui is an illiquid, high-risk investment that can tie up my capital for 7 to 15 years.",
+      "timelinesSlip": "I understand that timelines frequently slip, and that projects can stall or be cancelled.",
+      "noAdvice": "I understand that this platform aggregates public government data and does not provide legal or financial advice."
+    },
+    "advice": "Have an independent Israeli lawyer check any property before you sign or pay anything.",
+    "accept": "I acknowledge these risks",
+    "later": "Not now",
+    "version": "Version {version}",
+    "kicker": "Risk acknowledgement"
+  },
+  "breakdown": {
+    "title": "How the score is built",
+    "intro": "Every point comes from a fixed formula applied to government data. The score measures progress, not profit.",
+    "statutory": "Planning status",
+    "permits": "Building permits",
+    "multiplier": "Developer viability",
+    "track": "Initiation track",
+    "friction": "Owner coordination",
+    "stagnationPenalty": "Stagnation penalty",
+    "total": "Total",
+    "points": "{points} / {max}",
+    "help": {
+      "statutory": "How far the plan has moved through the Israeli planning system.",
+      "permits": "Share of planned apartments with a building permit.",
+      "multiplier": "Planned apartments per existing apartment. Under 3.2 is often hard to finance.",
+      "track": "Developer-led projects usually move faster than authority-led ones.",
+      "friction": "Fewer existing apartments means fewer owners who have to agree.",
+      "stagnationPenalty": "Minus 15 points when a project was declared over 7 years ago and has no permits."
+    }
+  },
+  "calc": {
+    "title": "Foreign buyer cost and horizon simulator",
+    "intro": "For buyers who are not Israeli residents. Change any figure. Results are illustrations based on your assumptions, not forecasts.",
+    "inputs": "Your figures",
+    "price": "Purchase price (NIS)",
+    "rent": "Monthly rent (NIS)",
+    "ltv": "Mortgage share: {value}",
+    "ltvHelp": "Israeli banks are limited to 50% of the property value for non-residents.",
+    "aliyah": "Planning Aliyah within 24 months",
+    "aliyahHelp": "Buyers who become Israeli residents within about 24 months may qualify for lower purchase tax. Conditions apply, so ask a tax lawyer before relying on it.",
+    "advanced": "Assumptions",
+    "mortgageRate": "Mortgage rate (% a year)",
+    "mortgageYears": "Mortgage length (years)",
+    "appreciationRate": "Price growth (% a year)",
+    "inflationRate": "Inflation (% a year)",
+    "newBuildPremium": "New-build premium per m² (%)",
+    "vacancyRate": "Vacancy (% of rent)",
+    "managementRate": "Management (% of rent)",
+    "maintenanceRate": "Maintenance (% of rent)",
+    "upfront": "Cash needed at purchase",
+    "downPayment": "Down payment",
+    "purchaseTax": "Purchase tax (Mas Rechisha), {rate}",
+    "purchaseTaxHelp": "Non-residents pay 8% from the first shekel, with no exempt band.",
+    "legal": "Legal and closing fees (1.75%)",
+    "vat": "VAT on fees (18%)",
+    "total": "Total cash required",
+    "loan": "Mortgage (Mashkanta)",
+    "payment": "Monthly mortgage payment",
+    "aliyahSaving": "Possible Aliyah saving: {amount}. It is not deducted above, because it depends on your move.",
+    "interim": "While you wait",
+    "grossRent": "Gross yearly rent",
+    "costs": "Vacancy, management and maintenance",
+    "rentalTax": "Rental income tax (10% flat track)",
+    "netRent": "Net yearly rent",
+    "netYield": "Net yield on total cost",
+    "netYieldHelp": "Net rent divided by the price plus purchase tax and fees, before mortgage payments.",
+    "cashFlow": "Yearly cash flow after mortgage",
+    "cashFlowNegative": "You would need to add money every year to cover the mortgage.",
+    "exit": "If you sell after…",
+    "exitYears": "{n} years",
+    "scenarioDelivered": "New apartment delivered",
+    "scenarioStalled": "Project never happens",
+    "scenarioHelp": "The second case assumes the old apartment is sold as it is, with no extra area and no new-build premium.",
+    "salePrice": "Sale value",
+    "sellingCosts": "Selling costs",
+    "capitalGains": "Capital gains tax (Mas Shevach), 25%",
+    "capitalGainsHelp": "Charged on the real gain: the sale value less selling costs and your purchase costs, adjusted for inflation.",
+    "loanBalance": "Mortgage left to repay",
+    "netProceeds": "Cash after sale",
+    "interimTotal": "Cash flow while waiting",
+    "netProfit": "Net result",
+    "annualReturn": "Yearly return on cash",
+    "disclaimer": "Tax parameters entered on {date}. They change, and your home country may tax you as well. Rent is assumed to continue during construction, which depends on the developer agreement. This is not tax, legal or financial advice.",
+    "ltvShort": "Mortgage share"
+  },
+  "cta": {
+    "title": "Check before you commit",
+    "due_diligence_pack": {
+      "title": "Order Full Legal & Tabu Due Diligence Dossier",
+      "text": "Ownership, liens, planning file and signature status, reviewed and explained in your language. $1,500 to $2,500 depending on scope."
+    },
+    "interim_property_management": {
+      "title": "Estimate Interim Property Management (Hands-Off from Abroad)",
+      "text": "Tenants, repairs and rent collection during the 5 to 10 year wait."
+    },
+    "partner_intro": {
+      "title": "Connect with Vetted Bilingual Israeli Lawyer & Mortgage Broker",
+      "text": "Independent professionals who work in English or French. You choose and engage them directly."
+    },
+    "phone": "Phone (optional)",
+    "message": "Anything we should know? (optional)",
+    "send": "Send request",
+    "sent": "Request received. We will reply by email.",
+    "already": "You already sent this request. We will reply by email.",
+    "consent": "We use these details only to answer this request. Sending it does not commit you to anything.",
+    "request": "Request"
+  },
+  "auth": {
+    "signInTitle": "Sign in",
+    "registerTitle": "Create an account",
+    "forgotTitle": "Choose a new password",
+    "shared": "Already use GTI Property? Sign in with the same account.",
+    "name": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "signIn": "Sign in",
+    "register": "Create account",
+    "sendLink": "Email me a link",
+    "linkSent": "If an account exists for this address, a link is on its way. It works for 1 hour.",
+    "toRegister": "New here? Create an account",
+    "toSignIn": "Already registered? Sign in",
+    "forgot": "Forgot your password?",
+    "or": "or",
+    "setPassword": "Save new password",
+    "passwordSaved": "Your password is saved. You can sign in now.",
+    "badLink": "This link is incomplete. Request a new one.",
+    "panelKicker": "Public data · Israeli urban renewal",
+    "panelTitle": "Read the planning file before you buy",
+    "panelPoints": {
+      "p1": "Every official complex, synced daily from data.gov.il",
+      "p2": "A 100-point readiness score, every point explained",
+      "p3": "Foreign-buyer taxes and timelines in euros, dollars or shekels"
+    }
+  },
+  "admin": {
+    "title": "Deal curation",
+    "deals": "Deals",
+    "investors": "Investors and requests",
+    "new": "New deal",
+    "edit": "Edit deal",
+    "empty": "No deals yet.",
+    "columns": {
+      "deal": "Deal",
+      "price": "Price",
+      "score": "Score",
+      "status": "Status",
+      "visibility": "Visibility",
+      "updated": "Updated"
+    },
+    "dealStatus": {
+      "active": "Active",
+      "under_offer": "Under offer",
+      "archived": "Archived"
+    },
+    "visibility": {
+      "public": "Visible to investors",
+      "over_price_cap": "Hidden: above ₪1,500,000",
+      "completion_unverified": "Hidden: construction stage not confirmed",
+      "archived": "Archived"
+    },
+    "archive": "Archive",
+    "archiveConfirm": "Confirm archive",
+    "sync": {
+      "title": "Government data (data.gov.il)",
+      "start": "Sync now",
+      "running": "Sync in progress…",
+      "never_run": "No sync has run yet.",
+      "succeeded": "Last sync {date}: {total} complexes, {changed} status changes, {skipped} unreadable rows skipped.",
+      "failed": "The last sync failed: {error}"
+    },
+    "form": {
+      "property": "Property",
+      "city": "City",
+      "chooseCity": "Choose a city",
+      "neighborhood": "Neighbourhood",
+      "askingPriceNis": "Asking price (NIS)",
+      "rooms": "Rooms",
+      "currentSqm": "Current area (m²)",
+      "expectedAddedSqm": "Expected added area (m²)",
+      "currentMonthlyRentNis": "Current monthly rent (NIS)",
+      "buildingYear": "Year built",
+      "gush": "Gush",
+      "helka": "Helka",
+      "status": "Status",
+      "isAdjacentToActiveComplex": "Next to an active complex",
+      "notesEn": "Due diligence notes (English)",
+      "notesFr": "Due diligence notes (French)",
+      "complex": "Official complex",
+      "complexSearch": "Search by name, city, plan or complex number",
+      "complexNone": "No complex linked. The deal will be published as speculative Tier D.",
+      "unlink": "Unlink",
+      "noResults": "No complex found.",
+      "moreResults": "{shown} of {total} shown. Refine your search.",
+      "markDeposited": "Mark the plan as deposited",
+      "depositedHelp": "The dataset does not report this stage. Check Mavat first. It applies to every deal in this complex and lapses when the official status moves on.",
+      "completionVerified": "I checked that this property has not been rebuilt yet",
+      "completionHelp": "Permitting is finished for this complex, so it may already be built. Confirm before publishing.",
+      "preview": "Live score",
+      "previewEmpty": "Fill in the city, price, rooms, area and rent to see the score.",
+      "publish": "Publish",
+      "invalid": "Check this field"
+    },
+    "people": {
+      "membership": "Membership",
+      "member": "Member",
+      "grant": "Grant access",
+      "revoke": "Remove access",
+      "lastSeen": "Last seen",
+      "none": "Nobody has signed in yet.",
+      "leads": "Requests",
+      "noLeads": "No requests yet.",
+      "emailFailed": "The notification email was not sent",
+      "admin": "Admin",
+      "project": "real project"
+    },
+    "services": {
+      "due_diligence_pack": "Due diligence pack",
+      "interim_property_management": "Property management",
+      "partner_intro": "Lawyer / mortgage introduction",
+      "membership_access": "Membership access",
+      "project_info": "Information about a real project"
+    }
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "NETWORK": "The server cannot be reached. Check your connection.",
+    "UNAUTHENTICATED": "Your session has expired. Sign in again.",
+    "INVALID_CREDENTIALS": "The email or password is incorrect.",
+    "EMAIL_EXISTS": "An account already exists for this email. Sign in instead.",
+    "PASSWORD_SETUP_REQUIRED": "This account has no password yet. Use Google, or ask for a link to set one.",
+    "INVALID_EMAIL": "Enter a valid email address.",
+    "WEAK_PASSWORD": "Use between 8 and 200 characters.",
+    "INVALID_GOOGLE_TOKEN": "Google sign-in failed. Please try again.",
+    "INVALID_RESET_LINK": "This link is invalid or has expired. Request a new one.",
+    "WAIVER_VERSION_OUTDATED": "The risk statement has changed. Reload the page and read it again.",
+    "VALIDATION_ERROR": "Some fields need attention.",
+    "COMPLETION_UNVERIFIED": "Confirm that this property has not been rebuilt yet before publishing.",
+    "OVERRIDE_NOT_APPLICABLE": "Only a complex in statutory planning can be marked as deposited.",
+    "CONFLICT": "This record changed in the meantime. Reload and try again.",
+    "NOT_FOUND": "This item no longer exists."
+  },
+  "projects": {
+    "kicker": "Real-world examples · government data",
+    "title": "Projects already being built",
+    "lede": "Before you buy, look at the real thing. These are official urban renewal complexes that are under construction or have finished permitting. Open any of them on the map, then read its official planning file.",
+    "stageLabel": "Stage",
+    "stage": {
+      "execution": "Under construction",
+      "post_permit": "Permits complete"
+    },
+    "stageHelp": {
+      "execution": "The Ministry of Construction and Housing reports these complexes as being carried out.",
+      "post_permit": "Permitting is finished but the ministry does not report construction. Many are already built and lived in, which shows how a completed project looks. Some may have stalled."
+    },
+    "count": "No project | 1 project | {count} projects",
+    "listLabel": "Projects",
+    "empty": "No project matches these filters.",
+    "complexNo": "Complex {id}",
+    "apartments": "apartments",
+    "onMap": "On the map",
+    "mapTitle": "Map of {name}",
+    "consent": "The map is provided by Google, which may set cookies on your device.",
+    "showMap": "Show the map",
+    "placement": "Google places the complex from its name and city, so the pin can be approximate. The official boundary is on GovMap.",
+    "facts": {
+      "units": "Apartments now → planned",
+      "permits": "With permits",
+      "years": "Declared → approved",
+      "yearsHelp": "Year the complex was declared, then year its plan took effect"
+    },
+    "links": {
+      "mavat": "Official planning file",
+      "mavatHelp": "Plans, renderings, decisions and documents on the Israel Planning Administration site (in Hebrew)",
+      "govmap": "Official boundary",
+      "govmapHelp": "The complex outlined on the government map GovMap",
+      "google": "Open in Google Maps",
+      "googleHelp": "Street View, photos and the surrounding area"
+    },
+    "inCityIntro": "Official complexes in {city} that are being built or have finished permitting.",
+    "noneInCity": "No complex in this city is being built or has finished permitting yet.",
+    "seeAllInCity": "All real projects in this city ({count})",
+    "contact": {
+      "title": "Want to know more about this project?",
+      "text": "Tell us what you would like to know: who the developer is, the timetable, whether apartments nearby are for sale. Our team will look into it and get back to you in English or French.",
+      "button": "Contact me about this project",
+      "signIn": "You will be asked to sign in or create a free account first, so we can reply to you.",
+      "as": "We will reply to {email}.",
+      "placeholder": "For example: who is the developer, and are apartments in this complex for sale?",
+      "sent": "Request received. We will email you.",
+      "already": "You already asked about this project. We will email you."
+    },
+    "developer": {
+      "title": "How to identify the developer yourself",
+      "mavat": "Open the official planning file. The plan documents list the parties to the plan, usually including the initiator (יזם), the applicant and the planner.",
+      "sign": "Under construction, Israeli sites must show a sign naming the developer and contractor. You can often read it in Street View.",
+      "city": "Ask the urban renewal department of the city. It follows every complex on its territory and knows who is in charge.",
+      "note": "Developers sell new apartments directly or through agents. We are not a licensed real estate broker."
+    }
+  }
+}
