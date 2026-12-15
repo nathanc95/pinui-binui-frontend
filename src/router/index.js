@@ -12,6 +12,7 @@ export const router = createRouter({
     { path: '/complexes/:id', name: 'complex', component: () => import('@/views/ComplexView.vue'), props: true },
     { path: '/projects', name: 'projects', component: ProjectsView },
     { path: '/costs', name: 'costs', component: () => import('@/views/CostsView.vue') },
+    { path: '/alerts', name: 'alerts', component: () => import('@/views/AlertsView.vue') },
     { path: '/login', name: 'login', component: () => import('@/views/LoginView.vue') },
     { path: '/reset-password', name: 'reset', component: () => import('@/views/ResetPasswordView.vue') },
     { path: '/admin', name: 'admin', component: () => import('@/views/AdminDealsView.vue'), meta: { admin: true } },

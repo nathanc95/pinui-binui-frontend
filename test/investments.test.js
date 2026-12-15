@@ -1,6 +1,7 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createMemoryHistory, createRouter } from 'vue-router';
 import { i18n, setLocale } from '@/i18n';
 import InvestmentsView from '@/views/InvestmentsView.vue';
 
@@ -37,10 +38,12 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-async function show() {
+async function show(path = '/investments') {
   const pinia = createPinia();
   setActivePinia(pinia);
-  const w = mount(InvestmentsView, { global: { plugins: [pinia, i18n], stubs: { RouterLink: { template: '<a><slot /></a>' } } } });
+  const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/:rest(.*)*', component: InvestmentsView }] });
+  await router.push(path);
+  const w = mount(InvestmentsView, { global: { plugins: [pinia, i18n, router], stubs: { RouterLink: { template: '<a><slot /></a>' } } } });
   await flushPromises();
   return w;
 }
@@ -56,6 +59,11 @@ describe('deals page', () => {
     expect(urls.at(-1).searchParams.get('offset')).toBe('1');
     expect(w.findAll('article')).toHaveLength(2);
     expect(w.findAll('button').some((b) => b.text() === 'Show more')).toBe(false);
+  });
+
+  it('opens on the city of a link from another page', async () => {
+    await show('/investments?city=haifa');
+    expect(urls.find((u) => u.pathname === '/api/investments/complexes').searchParams.get('city')).toBe('haifa');
   });
 
   it('sends the filters to the server', async () => {

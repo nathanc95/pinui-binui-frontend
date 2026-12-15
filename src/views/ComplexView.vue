@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import CityPriceGuide from '@/components/CityPriceGuide.vue';
 import DeveloperGuide from '@/components/DeveloperGuide.vue';
 import FileSection from '@/components/FileSection.vue';
+import FollowBox from '@/components/FollowBox.vue';
 import ProjectContact from '@/components/ProjectContact.vue';
 import ProjectName from '@/components/ProjectName.vue';
 import ProjectLinks from '@/components/ProjectLinks.vue';
@@ -90,6 +91,7 @@ watch(() => props.id, load, { immediate: true });
         </div>
         <div class="space-y-5">
           <ProjectContact :project="complex" />
+          <FollowBox :project="complex" />
           <p class="help">
             {{ t('deal.declared') }}: <span class="num">{{ complex.declarationYear ?? '–' }}</span> · {{ t('deal.plan') }}: <bdi class="num">{{ complex.tabaPlanNumber || '–' }}</bdi> · {{ t(`tracks.${complex.track}`) }}
           </p>

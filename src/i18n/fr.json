@@ -508,5 +508,29 @@
     "seeProjects": "Voir les projets prévus",
     "link": "Combien cela me coûterait-il au total ?",
     "disclaimer": "Taux vérifiés le {date}. Ils évoluent, et votre pays de résidence peut aussi vous imposer. Il s'agit d'une illustration, pas d'un conseil fiscal, juridique ou financier."
+  },
+  "follow": {
+    "title": "Suivre ce projet",
+    "cityTitle": "Suivre les projets à {city}",
+    "text": "Ces projets prennent des années. Recevez un email quand les données officielles changent : plan approuvé, permis délivrés, travaux commencés.",
+    "scope": "Que suivre",
+    "thisProject": "Ce projet",
+    "wholeCity": "Tous les projets à {city}",
+    "consent": "Gratuit, un email par jour au maximum, et vous arrêtez quand vous voulez. Notre équipe voit ce que vous suivez.",
+    "button": "Me prévenir des changements",
+    "sent": "Consultez votre boîte de réception. S'il s'agit de votre première alerte, confirmez votre adresse avec le lien reçu.",
+    "saved": "Votre choix est enregistré, mais l'email n'a pas pu partir. Si vous n'avez jamais confirmé votre adresse, réessayez demain.",
+    "another": "Suivre autre chose"
+  },
+  "alerts": {
+    "title": "Vos alertes",
+    "confirmText": "Envoyer les alertes à {email} ?",
+    "confirm": "Oui, envoyez-moi ces alertes",
+    "active": "Les alertes sont actives pour {email}.",
+    "allOf": "Tous les projets à {city}",
+    "stop": "Arrêter",
+    "stopAll": "Arrêter toutes les alertes et supprimer mon adresse",
+    "none": "Vous n'avez plus d'alerte, et votre adresse est supprimée de la liste d'alertes.",
+    "expired": "Ce lien n'est plus valable. Suivez de nouveau un projet pour en recevoir un."
   }
 }

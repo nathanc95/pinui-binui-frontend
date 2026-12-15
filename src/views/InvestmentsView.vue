@@ -1,9 +1,11 @@
 <script setup>
 import { computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useRoute } from 'vue-router';
 import CityPriceGuide from '@/components/CityPriceGuide.vue';
 import DealCard from '@/components/DealCard.vue';
 import DealFilters from '@/components/DealFilters.vue';
+import FollowBox from '@/components/FollowBox.vue';
 import PlannedCard from '@/components/PlannedCard.vue';
 import RiskBanner from '@/components/RiskBanner.vue';
 import YearsBar from '@/components/YearsBar.vue';
@@ -13,6 +15,8 @@ import { useSettingsStore } from '@/stores/settings';
 const { t } = useI18n();
 const deals = useDealsStore();
 const settings = useSettingsStore();
+const { city } = useRoute().query; // links from other pages open the list on a city
+if (typeof city === 'string') deals.filters.city = city;
 const TIERS = ['A', 'B', 'C', 'D'];
 const BG = { A: 'bg-tier-a', B: 'bg-tier-b', C: 'bg-tier-c', D: 'bg-tier-d' };
 
@@ -101,6 +105,7 @@ const thisYear = new Date().getFullYear();
         </div>
       </template>
     </section>
+    <FollowBox v-if="deals.filters.city" :city="deals.filters.city" />
     </template>
   </div>
 </template>

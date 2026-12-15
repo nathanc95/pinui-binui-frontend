@@ -508,5 +508,29 @@
     "seeProjects": "See planned projects",
     "link": "What would it cost me in total?",
     "disclaimer": "Tax rates checked on {date}. They change, and your home country may tax you as well. This is an illustration, not tax, legal or financial advice."
+  },
+  "follow": {
+    "title": "Follow this project",
+    "cityTitle": "Follow the projects in {city}",
+    "text": "These projects take years. Get an email when the official records change: plan approved, permits issued, work started.",
+    "scope": "What to follow",
+    "thisProject": "This project",
+    "wholeCity": "All projects in {city}",
+    "consent": "Free, at most one email a day, and you can stop at any time. Our team can see what you follow.",
+    "button": "Email me the changes",
+    "sent": "Check your inbox. If this is your first alert, confirm your address with the link we sent.",
+    "saved": "Your choice is saved, but the email could not be sent. If you have never confirmed your address, please try again tomorrow.",
+    "another": "Follow something else"
+  },
+  "alerts": {
+    "title": "Your alerts",
+    "confirmText": "Send alerts to {email}?",
+    "confirm": "Yes, send me these alerts",
+    "active": "Alerts are on for {email}.",
+    "allOf": "All projects in {city}",
+    "stop": "Stop",
+    "stopAll": "Stop all alerts and delete my address",
+    "none": "You have no more alerts, and we have deleted your address from the alert list.",
+    "expired": "This link is no longer valid. Follow a project again to get a new one."
   }
 }

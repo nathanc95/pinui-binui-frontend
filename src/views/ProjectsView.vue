@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import CityPriceGuide from '@/components/CityPriceGuide.vue';
 import DeveloperGuide from '@/components/DeveloperGuide.vue';
+import FollowBox from '@/components/FollowBox.vue';
 import ProjectContact from '@/components/ProjectContact.vue';
 import ProjectName from '@/components/ProjectName.vue';
 import ProjectLinks from '@/components/ProjectLinks.vue';
@@ -154,6 +155,7 @@ const multiplier = (p) => (p.existingUnits && p.proposedUnits ? `×${formatNumbe
         <p class="help -mt-3">{{ t('projects.facts.yearsHelp') }} · {{ t('deal.plan') }}: <bdi class="num">{{ selected.tabaPlanNumber || '–' }}</bdi> · {{ t(`tracks.${selected.track}`) }}</p>
 
         <ProjectContact :project="selected" />
+        <FollowBox :project="selected" />
         <ProjectLinks :project="selected" />
         <CityPriceGuide :city="selected.cityKey ?? ''" />
         <DeveloperGuide :project="selected" />
