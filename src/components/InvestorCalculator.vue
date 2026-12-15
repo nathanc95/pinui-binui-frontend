@@ -1,6 +1,7 @@
 <script setup>
 import { computed, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import PriceTag from '@/components/PriceTag.vue';
 import { formatPercent } from '@/lib/format';
 import { simulate } from '@/lib/investorCalculator';
 import { DEFAULT_ASSUMPTIONS, TAX_CONFIG } from '@/lib/taxConfig';
@@ -36,7 +37,7 @@ const result = computed(() => simulate({
 }));
 
 const pct = (ratio) => (ratio == null ? '–' : formatPercent(ratio, locale.value));
-const money = (nis) => settings.money(Math.round(nis) || 0); // avoids "-0"
+const whole = (nis) => Math.round(nis) || 0; // avoids "-0"
 
 const upfrontRows = computed(() => {
   const a = result.value.acquisition;
@@ -103,30 +104,30 @@ const EXIT_ROWS = [
           <h3 class="kicker !text-ink">{{ t('calc.upfront') }}</h3>
           <dl class="mt-2 text-sm">
             <div v-for="[key, label, value, help] in upfrontRows" :key="key" class="border-b border-line py-2">
-              <div class="leader"><dt>{{ label }}</dt><dd class="num">{{ money(value) }}</dd></div>
+              <div class="leader"><dt>{{ label }}</dt><dd class="num text-right"><PriceTag :nis="whole(value)" /></dd></div>
               <p v-if="help" class="help">{{ help }}</p>
             </div>
             <div class="mt-2 flex items-baseline justify-between gap-4 bg-mark px-2 py-2">
-              <dt class="font-mono text-xs font-semibold uppercase tracking-[0.1em]">{{ t('calc.total') }}</dt><dd class="num text-xl font-semibold" data-test="upfront">{{ money(result.acquisition.upfrontCash) }}</dd>
+              <dt class="font-mono text-xs font-semibold uppercase tracking-[0.1em]">{{ t('calc.total') }}</dt><dd class="num text-xl font-semibold" data-test="upfront"><PriceTag :nis="whole(result.acquisition.upfrontCash)" /></dd>
             </div>
           </dl>
-          <p v-if="input.planningAliyah" class="notice-ok mt-2">{{ t('calc.aliyahSaving', { amount: money(result.acquisition.potentialAliyahSaving) }) }}</p>
+          <p v-if="input.planningAliyah" class="notice-ok mt-2">{{ t('calc.aliyahSaving', { amount: settings.moneyInAll(result.acquisition.potentialAliyahSaving) }) }}</p>
         </div>
 
         <div>
           <h3 class="kicker !text-ink">{{ t('calc.interim') }}</h3>
           <dl class="mt-2 text-sm">
             <div v-for="[key, value] in interimRows" :key="key" class="leader border-b border-line py-2" :class="{ 'font-semibold': key === 'netRent' }">
-              <dt>{{ t(`calc.${key}`) }}</dt><dd class="num">{{ money(value) }}</dd>
+              <dt>{{ t(`calc.${key}`) }}</dt><dd class="num"><PriceTag :nis="whole(value)" /></dd>
             </div>
             <div class="border-b border-line py-2">
               <div class="leader font-semibold"><dt>{{ t('calc.netYield') }}</dt><dd class="num">{{ pct(result.interim.netYield) }}</dd></div>
               <p class="help">{{ t('calc.netYieldHelp') }}</p>
             </div>
-            <div class="leader border-b border-line py-2"><dt>{{ t('calc.loan') }}</dt><dd class="num">{{ money(result.acquisition.loan) }}</dd></div>
-            <div class="leader border-b border-line py-2"><dt>{{ t('calc.payment') }}</dt><dd class="num">{{ money(result.acquisition.monthlyPayment) }}</dd></div>
+            <div class="leader border-b border-line py-2"><dt>{{ t('calc.loan') }}</dt><dd class="num"><PriceTag :nis="whole(result.acquisition.loan)" /></dd></div>
+            <div class="leader border-b border-line py-2"><dt>{{ t('calc.payment') }}</dt><dd class="num"><PriceTag :nis="whole(result.acquisition.monthlyPayment)" /></dd></div>
             <div class="mt-2 flex items-baseline justify-between gap-4 border-2 px-2 py-1.5" :class="result.interim.annualCashFlow < 0 ? 'border-tier-d text-tier-d' : 'border-ink'">
-              <dt class="font-mono text-xs font-semibold uppercase tracking-[0.1em]">{{ t('calc.cashFlow') }}</dt><dd class="num text-lg font-semibold">{{ money(result.interim.annualCashFlow) }}</dd>
+              <dt class="font-mono text-xs font-semibold uppercase tracking-[0.1em]">{{ t('calc.cashFlow') }}</dt><dd class="num text-lg font-semibold"><PriceTag :nis="whole(result.interim.annualCashFlow)" /></dd>
             </div>
           </dl>
           <p v-if="result.interim.annualCashFlow < 0" class="help mt-1">{{ t('calc.cashFlowNegative') }}</p>
@@ -151,7 +152,7 @@ const EXIT_ROWS = [
                 <td
                   v-for="e in result[scenario]" :key="e.years" class="num whitespace-nowrap px-2 py-1.5 text-right"
                   :class="{ 'text-tier-d': key === 'netProfit' && value(e) < 0, 'font-semibold': ['netProceeds', 'netProfit'].includes(key) }"
-                >{{ money(value(e)) }}</td>
+                ><PriceTag :nis="whole(value(e))" /></td>
               </tr>
               <tr>
                 <th scope="row" class="py-2 pr-3 text-left font-semibold">{{ t('calc.annualReturn') }}</th>

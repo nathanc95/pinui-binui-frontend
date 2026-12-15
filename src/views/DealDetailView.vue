@@ -7,6 +7,7 @@ import DossierCtas from '@/components/DossierCtas.vue';
 import FileSection from '@/components/FileSection.vue';
 import InvestorCalculator from '@/components/InvestorCalculator.vue';
 import PermitProgress from '@/components/PermitProgress.vue';
+import PriceTag from '@/components/PriceTag.vue';
 import ProjectLinks from '@/components/ProjectLinks.vue';
 import ProjectMap from '@/components/ProjectMap.vue';
 import RiskBanner from '@/components/RiskBanner.vue';
@@ -86,7 +87,7 @@ const facts = computed(() => {
   return [
     ['neighborhood', d.neighborhood], ['rooms', formatNumber(d.rooms, locale.value)],
     ['currentSqm', sqm(d.currentSqm)], ['addedSqm', sqm(d.expectedAddedSqm)],
-    ['rent', settings.money(d.currentMonthlyRentNis)], ['buildingYear', d.buildingYear],
+    ['rent', settings.moneyInAll(d.currentMonthlyRentNis)], ['buildingYear', d.buildingYear],
     ['gush', d.gush], ['helka', d.helka],
   ];
 });
@@ -126,7 +127,7 @@ const complexFacts = computed(() => {
         <dl class="mt-8 grid border-t border-ink sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.5fr_0.7fr_1fr] [&>div]:border-line [&>div]:py-4 max-lg:[&>div]:border-b sm:[&>div]:pr-5 lg:[&>div+div]:border-l lg:[&>div+div]:pl-5">
           <div>
             <dt class="kicker">{{ t('deal.price') }}</dt>
-            <dd class="num mt-2 text-3xl font-semibold">{{ settings.money(deal.price.nis) }}</dd>
+            <dd class="mt-2 text-3xl font-semibold"><PriceTag :nis="deal.price.nis" /></dd>
           </div>
           <div>
             <dt class="kicker">{{ t('deal.score') }}</dt>

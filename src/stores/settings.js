@@ -1,17 +1,13 @@
-// Display currency plus the server-side configuration (FX rates, waiver version, cities).
+// The server-side configuration (exchange rates, waiver version, cities) and how prices are written.
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 import { i18n } from '@/i18n';
 import { formatMoney } from '@/lib/format';
 import { investmentApi } from '@/services/api';
 
-export const CURRENCIES = ['NIS', 'USD', 'EUR'];
-const STORAGE_KEY = 'pinui_currency';
 
 export const useSettingsStore = defineStore('settings', () => {
   const { locale } = i18n.global;
-  const saved = localStorage.getItem(STORAGE_KEY);
-  const currency = ref(CURRENCIES.includes(saved) ? saved : 'NIS');
   const config = ref(null);
   let loading;
 
@@ -22,18 +18,17 @@ export const useSettingsStore = defineStore('settings', () => {
     return loading;
   }
 
-  function setCurrency(value) {
-    currency.value = value;
-    localStorage.setItem(STORAGE_KEY, value);
-  }
-
   const cities = computed(() => [...(config.value?.cities ?? [])]
     .map((c) => ({ key: c.key, name: c[locale.value] }))
     .sort((a, b) => a.name.localeCompare(b.name, locale.value)));
 
-  const money = (nis) => (config.value && nis != null
-    ? formatMoney(nis, { currency: currency.value, fx: config.value.fx, locale: locale.value })
-    : '–');
+  const inCurrency = (nis, currency) => formatMoney(nis, { currency, fx: config.value.fx, locale: locale.value });
+  /** Prices are in shekels. */
+  const money = (nis) => (config.value && nis != null ? inCurrency(nis, 'NIS') : '–');
+  /** The same amount in euros and dollars, such as "≈ €277,600 · $297,900". */
+  const converted = (nis) => `≈ ${inCurrency(nis, 'EUR')} · ${inCurrency(nis, 'USD')}`;
+  /** For amounts inside a sentence. */
+  const moneyInAll = (nis) => (config.value && nis != null ? `${money(nis)} (${converted(nis)})` : '–');
 
-  return { currency, config, cities, load, setCurrency, money };
+  return { config, cities, load, money, converted, moneyInAll };
 });

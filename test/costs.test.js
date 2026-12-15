@@ -31,7 +31,7 @@ async function open(path) {
   await flushPromises();
   return view;
 }
-const digits = (w) => w.find('[data-test=total]').text().replace(/\D/g, '');
+const digits = (w) => w.find('[data-test=total]').text().split('≈')[0].replace(/\D/g, '');
 
 beforeEach(() => {
   setLocale('en');
@@ -56,6 +56,7 @@ describe('cost page', () => {
   it('starts from the city average, follows the rooms and emails the figures', async () => {
     const w = await open('/costs?city=haifa');
     expect(digits(w)).toBe('1087297');
+    expect(w.find('[data-test=total] [data-test=converted]').text()).toBe('≈ €271,824 · $362,432'); // 4 and 3 NIS
     const rooms = w.findAll('select')[1];
     expect(rooms.findAll('option')[1].attributes('disabled')).toBeDefined(); // too few sales to publish
     await rooms.setValue('2.5-3');

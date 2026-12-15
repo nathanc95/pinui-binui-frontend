@@ -1,7 +1,7 @@
 <script setup>
 import { useI18n } from 'vue-i18n';
+import PriceTag from '@/components/PriceTag.vue';
 import { formatNumber } from '@/lib/format';
-import { useSettingsStore } from '@/stores/settings';
 import PermitProgress from './PermitProgress.vue';
 import ScoreGauge from './ScoreGauge.vue';
 import WarningTags from './WarningTags.vue';
@@ -10,7 +10,6 @@ import YearsBar from './YearsBar.vue';
 // One line of the deal register. Columns match REGISTER_COLUMNS in InvestmentsView.
 defineProps({ deal: { type: Object, required: true } });
 const { t, locale } = useI18n();
-const settings = useSettingsStore();
 const STRIP = { A: 'bg-tier-a', B: 'bg-tier-b', C: 'bg-tier-c', D: 'bg-tier-d' };
 </script>
 
@@ -32,7 +31,7 @@ const STRIP = { A: 'bg-tier-a', B: 'bg-tier-b', C: 'bg-tier-c', D: 'bg-tier-d' }
       <WarningTags :flags="deal.flags" class="mt-2" />
     </div>
 
-    <p class="num px-4 pt-2 text-xl font-semibold lg:pt-4">{{ settings.money(deal.price.nis) }}</p>
+    <p class="px-4 pt-2 text-xl font-semibold lg:pt-4"><PriceTag :nis="deal.price.nis" /></p>
 
     <div class="px-4 pt-3 lg:pt-4">
       <p class="flex items-baseline gap-1"><span class="num text-2xl font-semibold leading-none">{{ deal.totalScore }}</span><span class="num text-xs text-muted">/100</span><span class="kicker ml-auto lg:hidden">{{ t('list.columns.score') }}</span></p>

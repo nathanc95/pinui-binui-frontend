@@ -4,18 +4,15 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { LANGUAGES, switchLanguage } from '@/lib/language';
 import { useAuthStore } from '@/stores/auth';
-import { CURRENCIES, useSettingsStore } from '@/stores/settings';
 
 const { t, locale } = useI18n();
 const auth = useAuthStore();
-const settings = useSettingsStore();
 const router = useRouter();
 const wordmark = computed(() => {
   const name = t('app.name');
   const cut = name.lastIndexOf(' ');
   return cut > 0 ? [name.slice(0, cut), name.slice(cut + 1)] : [name, ''];
 });
-const SYMBOLS = { NIS: '₪', USD: '$', EUR: '€' };
 
 function signOut() {
   auth.signOut();
@@ -30,13 +27,6 @@ const navLink = 'font-mono text-xs font-semibold uppercase tracking-[0.12em] hov
     <div class="console">
       <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] sm:px-8">
         <p class="mr-auto hidden truncate text-paper/60 sm:block">{{ t('app.tagline') }}</p>
-        <div role="group" :aria-label="t('app.currency')" class="flex">
-          <button
-            v-for="c in CURRENCIES" :key="c" type="button" :aria-pressed="settings.currency === c" :aria-label="c"
-            :class="toggle(settings.currency === c)" @click="settings.setCurrency(c)"
-          >{{ SYMBOLS[c] }}</button>
-        </div>
-        <span class="h-4 w-px bg-paper/25" aria-hidden="true" />
         <div role="group" :aria-label="t('app.language')" class="flex">
           <button
             v-for="l in LANGUAGES" :key="l" type="button" :aria-pressed="locale === l" :lang="l"

@@ -54,12 +54,13 @@ describe('budget page', () => {
     return view;
   }
 
-  it('works in euros and sends shekels', async () => {
+  it('takes cash in euros, answers in shekels with euros and dollars beside, and sends shekels', async () => {
     const w = await open('/budget');
     expect(w.find('[data-test=within]').text()).toContain('Haifa');
     await w.findAll('select')[0].setValue('EUR');
     expect(w.find('[data-test=cash]').element.value).toBe('250000');
-    expect(w.find('[data-test=max]').text()).toBe('€416,000');
+    expect(w.find('[data-test=max]').text()).toBe('₪1,664,000');
+    expect(w.find('[data-test=max-converted]').text()).toBe('≈ €416,000 · $554,667');
     await w.find('[data-test=cash]').setValue('300000');
     await w.find('[data-test=monthly]').setValue('1000');
     await w.find('[data-test=rooms]').setValue('2.5-3');

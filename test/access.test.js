@@ -96,7 +96,7 @@ describe('deal access', () => {
     }]);
     expect(w.find('dialog').exists()).toBe(false);
     expect(w.text()).toContain('10811');
-    expect(w.find('[data-test=upfront]').text()).toBe('₪900,975');
+    expect(w.find('[data-test=upfront]').text()).toBe('₪900,975≈ €225,244 · $288,312');
   });
 
   it('offers non-members an access request instead of the dossier', async () => {

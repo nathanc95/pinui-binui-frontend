@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import PriceTag from '@/components/PriceTag.vue';
 import { formatNumber, formatPeriod } from '@/lib/format';
 import { useSettingsStore } from '@/stores/settings';
 
@@ -26,7 +27,7 @@ const rows = computed(() => guide.value?.cities[props.city]?.map(([price, sales]
         </span>
       </span>
       <span class="num flex shrink-0 items-baseline gap-3 text-lg font-semibold">
-        <span class="group-open:hidden">{{ settings.money(rows[0].price) }}</span>
+        <PriceTag :nis="rows[0].price" class="text-right group-open:hidden" />
         <span aria-hidden="true"><span class="group-open:hidden">+</span><span class="hidden group-open:inline">−</span></span>
       </span>
     </summary>
@@ -42,7 +43,7 @@ const rows = computed(() => guide.value?.cities[props.city]?.map(([price, sales]
       <tbody>
         <tr v-for="row in rows" :key="row.rooms" class="border-b border-line" :class="{ 'bg-mark-soft font-semibold': row.rooms === 'all' }">
           <th scope="row" class="py-2 text-left" :class="row.rooms === 'all' ? 'pl-2' : 'num font-normal'">{{ row.rooms === 'all' ? t('prices.all') : row.rooms.replace('-', '–').replaceAll('.', locale === 'fr' ? ',' : '.') }}</th>
-          <td class="num py-2 text-right">{{ settings.money(row.price) }}</td>
+          <td class="py-2 text-right"><PriceTag :nis="row.price" /></td>
           <td class="num py-2 pr-2 text-right text-muted">{{ formatNumber(row.sales, locale) }}</td>
         </tr>
       </tbody>

@@ -13,8 +13,8 @@
       "budget": "Budget"
     },
     "language": "Langue",
-    "currency": "Devise",
-    "fxNote": "Taux indicatifs du {date} : 1 $ = {usd} ₪, 1 € = {eur} ₪",
+    "currency": "Devise de saisie",
+    "fxNote": "Les prix sont en shekels. Les montants en euros et en dollars utilisent le taux de la Banque d'Israël du {date} : 1 € = {eur} ₪, 1 $ = {usd} ₪.",
     "footer": "Plateforme de données et de gestion immobilière. Nous ne sommes ni un agent immobilier israélien agréé (Metavech), ni un cabinet d'avocats, ni un conseiller financier. Les données publiques proviennent de data.gov.il et peuvent être tardives, incomplètes ou erronées. Rien ici ne constitue une offre, une recommandation ou une promesse de résultat.",
     "loading": "Chargement…",
     "retry": "Réessayer",
@@ -575,8 +575,6 @@
     "atLeast": "{rooms} ou plus",
     "roomsHelp": "En Israël, le salon compte comme une pièce : 3 pièces signifie 2 chambres.",
     "max": "Vous pourriez acheter jusqu'à",
-    "breakdown": "À ce prix, votre apport paie aussi {tax} de taxe d'acquisition et {fees} de frais juridiques.",
-    "loan": "Le prix comprend un crédit de {loan}, soit environ {payment} par mois (exemple : {rate} par an sur {years} ans).",
     "within": "Aucune ville ne convient en moyenne | 1 ville convient à votre budget | {count} villes conviennent à votre budget",
     "withinHelp": "Villes ayant des projets Pinui-Binui et dont le prix moyen officiel entre dans votre limite, {period}. Celles qui ont le plus de projets sont en premier.",
     "none": "Les moyennes publiées dépassent ce budget. Certains appartements se vendent sous la moyenne, et les petites villes n'ont pas de moyenne publiée. Laissez votre email ci-dessous et notre équipe cherchera avec vous.",
@@ -585,12 +583,14 @@
     "average": "en moyenne",
     "details": "Voir les frais",
     "above": "Avec plus d'apport",
-    "missing": "Jusqu'à {rooms} pièces : il manque {amount} d'apport",
+    "missing": "Jusqu'à {rooms} pièces, apport à ajouter :",
     "warning": "Ce sont des moyennes pour toute la ville, pas le prix d'un appartement dans un projet. Certains coûtent moins, d'autres plus.",
     "unpriced": "{count} autres villes ont des projets mais pas de prix moyen officiel, souvent parce qu'elles sont plus petites.",
     "emailTitle": "Recevoir ce résultat par email",
     "consent": "Votre email sert à vous envoyer le résultat et à vous répondre. Notre équipe reçoit une copie de vos chiffres.",
     "button": "Envoyez-moi le résultat",
-    "sent": "Résultat envoyé. Vérifiez votre boîte de réception, et les indésirables s'il n'y est pas."
+    "sent": "Résultat envoyé. Vérifiez votre boîte de réception, et les indésirables s'il n'y est pas.",
+    "tax": "Taxe d'acquisition (Mas Rechisha)",
+    "fees": "Frais juridiques, TVA comprise"
   }
 }

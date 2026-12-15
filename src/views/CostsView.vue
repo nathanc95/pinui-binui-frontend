@@ -2,6 +2,7 @@
 import { computed, reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
+import PriceTag from '@/components/PriceTag.vue';
 import RiskBanner from '@/components/RiskBanner.vue';
 import { errorMessage } from '@/i18n';
 import { formatDay, formatPercent, formatPeriod } from '@/lib/format';
@@ -47,7 +48,6 @@ settings.load().then(() => {
 const price = computed(() => Number(form.price) || 0);
 const valid = computed(() => price.value >= MIN_PRICE && price.value <= MAX_PRICE);
 const costs = computed(() => computeAcquisition({ priceNis: price.value, ltv: form.ltv / 100, planningAliyah: form.aliyah }));
-const money = (nis) => settings.money(Math.round(nis));
 const rows = computed(() => [
   [t('calc.downPayment'), costs.value.downPayment],
   [t('calc.purchaseTax', { rate: formatPercent(costs.value.effectivePurchaseTaxRate, locale.value) }), costs.value.purchaseTax, t('calc.purchaseTaxHelp')],
@@ -105,6 +105,7 @@ async function send() {
         </template>
         <div>
           <label class="field">{{ t('calc.price') }}<input v-model.number="form.price" type="number" :min="MIN_PRICE" :max="MAX_PRICE" step="any" class="input num" /></label>
+          <p v-if="valid && settings.config" class="help mt-1">{{ settings.converted(price) }}</p>
           <p v-if="!valid" role="alert" class="mt-1 text-sm font-semibold text-mark">{{ t('costs.badPrice') }}</p>
         </div>
         <div>
@@ -127,20 +128,20 @@ async function send() {
           <h2 class="kicker !text-ink">{{ t('calc.upfront') }}</h2>
           <dl class="mt-2 text-sm">
             <div v-for="[label, value, help] in rows" :key="label" class="border-b border-line py-2">
-              <div class="leader"><dt>{{ label }}</dt><dd class="num">{{ money(value) }}</dd></div>
+              <div class="leader"><dt>{{ label }}</dt><dd class="text-right"><PriceTag :nis="Math.round(value)" /></dd></div>
               <p v-if="help" class="help">{{ help }}</p>
             </div>
             <div class="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 bg-mark px-3 py-3">
               <dt class="font-mono text-xs font-semibold uppercase tracking-[0.1em]">{{ t('calc.total') }}</dt>
-              <dd class="num text-3xl font-semibold" data-test="total">{{ money(costs.upfrontCash) }}</dd>
+              <dd class="text-3xl font-semibold sm:text-right" data-test="total"><PriceTag :nis="Math.round(costs.upfrontCash)" /></dd>
             </div>
             <template v-if="costs.loan">
-              <div class="leader border-b border-line py-2"><dt>{{ t('calc.loan') }}</dt><dd class="num">{{ money(costs.loan) }}</dd></div>
-              <div class="leader border-b border-line py-2"><dt>{{ t('calc.payment') }}</dt><dd class="num">{{ money(costs.monthlyPayment) }}</dd></div>
+              <div class="leader border-b border-line py-2"><dt>{{ t('calc.loan') }}</dt><dd class="text-right"><PriceTag :nis="Math.round(costs.loan)" /></dd></div>
+              <div class="leader border-b border-line py-2"><dt>{{ t('calc.payment') }}</dt><dd class="text-right"><PriceTag :nis="Math.round(costs.monthlyPayment)" /></dd></div>
             </template>
           </dl>
           <p v-if="costs.loan" class="help mt-1">{{ t('costs.mortgageHelp', { rate: formatPercent(DEFAULT_ASSUMPTIONS.mortgageRate, locale), years: DEFAULT_ASSUMPTIONS.mortgageYears }) }}</p>
-          <p v-if="form.aliyah" class="notice-ok mt-3">{{ t('calc.aliyahSaving', { amount: money(costs.potentialAliyahSaving) }) }}</p>
+          <p v-if="form.aliyah" class="notice-ok mt-3">{{ t('calc.aliyahSaving', { amount: settings.moneyInAll(Math.round(costs.potentialAliyahSaving)) }) }}</p>
         </section>
 
         <div class="space-y-2 border-l-4 border-mark pl-3 text-sm leading-relaxed">

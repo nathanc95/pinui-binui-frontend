@@ -1,9 +1,10 @@
 <script setup>
 import { useI18n } from 'vue-i18n';
 import AppHeader from '@/components/AppHeader.vue';
+import { formatDay, formatNumber } from '@/lib/format';
 import { useSettingsStore } from '@/stores/settings';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const settings = useSettingsStore();
 settings.load().catch(() => {}); // each view offers its own retry
 </script>
@@ -21,7 +22,7 @@ settings.load().catch(() => {}); // each view offers its own retry
           <p class="flex flex-wrap gap-x-6 gap-y-2"><RouterLink to="/cities" class="text-sm font-semibold text-mark underline underline-offset-4">{{ t('cities.title') }}</RouterLink><RouterLink to="/budget" class="text-sm font-semibold text-mark underline underline-offset-4">{{ t('budget.title') }}</RouterLink><RouterLink to="/costs" class="text-sm font-semibold text-mark underline underline-offset-4">{{ t('costs.link') }}</RouterLink></p>
           <p class="max-w-3xl text-sm leading-relaxed text-paper/75">{{ t('app.footer') }}</p>
           <p v-if="settings.config" class="font-mono text-xs text-paper/55">
-            {{ t('app.fxNote', { date: settings.config.fx.asOf, usd: settings.config.fx.nisPerUsd, eur: settings.config.fx.nisPerEur }) }}
+            {{ t('app.fxNote', { date: formatDay(settings.config.fx.asOf, locale), usd: formatNumber(settings.config.fx.nisPerUsd, locale, 2), eur: formatNumber(settings.config.fx.nisPerEur, locale, 2) }) }}
           </p>
         </div>
       </div>

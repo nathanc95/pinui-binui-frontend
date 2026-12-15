@@ -80,7 +80,7 @@ describe('deals page', () => {
     await flushPromises();
     expect(w.text()).toContain('Average prices in Haifa');
     expect(w.text()).toMatch(/April\s–\sJune 2026/);
-    expect(w.findAll('tbody tr').map((r) => r.text())).toEqual(['All apartments₪1,816,400618', '2.5–3₪1,306,700231', '5.5–6–4']);
+    expect(w.findAll('tbody tr').map((r) => r.text())).toEqual(['All apartments₪1,816,400≈ €454,100 · $605,467618', '2.5–3₪1,306,700≈ €326,675 · $435,567231', '5.5–6–4']);
     expect(w.text()).toContain('not the price of an apartment in a given project');
     await w.find('select').setValue('lod');
     await flushPromises();

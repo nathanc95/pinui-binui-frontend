@@ -2,19 +2,21 @@
 import { computed, reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
+import PriceTag from '@/components/PriceTag.vue';
 import RiskBanner from '@/components/RiskBanner.vue';
 import { errorMessage } from '@/i18n';
 import { costsWithin, matchCities, MAX_CASH, maxPrice, MIN_CASH } from '@/lib/budget';
-import { convertNis, formatDay, formatPercent, formatPeriod } from '@/lib/format';
+import { convertNis, formatDay, formatMoney, formatPercent, formatPeriod } from '@/lib/format';
 import { DEFAULT_ASSUMPTIONS, TAX_CONFIG } from '@/lib/taxConfig';
 import { investmentApi } from '@/services/api';
 import { useAuthStore } from '@/stores/auth';
-import { CURRENCIES, useSettingsStore } from '@/stores/settings';
+import { useSettingsStore } from '@/stores/settings';
 
 const DEFAULT_CASH = 1_000_000;
 const MAX_LTV = TAX_CONFIG.maxForeignLtv * 100;
 const ABOVE_SHOWN = 5;
-const LABELS = { NIS: '₪ NIS', USD: '$ USD', EUR: '€ EUR' };
+const CURRENCY_KEY = 'pinui_currency';
+const CURRENCIES = { NIS: '₪ NIS', USD: '$ USD', EUR: '€ EUR' };
 
 const { t, locale } = useI18n();
 const { query } = useRoute();
@@ -41,10 +43,15 @@ const form = reactive({
   monthlyNis: Math.max(0, asked('monthly')),
   minRooms: typeof query.rooms === 'string' ? query.rooms : '',
 });
-/** The same amount in the currency the visitor chose. */
+// Results are in shekels; only the visitor's own money is typed in their currency.
+const savedCurrency = localStorage.getItem(CURRENCY_KEY);
+const currency = ref(savedCurrency in CURRENCIES ? savedCurrency : 'NIS');
+watch(currency, (value) => localStorage.setItem(CURRENCY_KEY, value));
+const inTyped = (nis) => formatMoney(nis, { currency: currency.value, fx: settings.config.fx, locale: locale.value });
+/** The same amount in the currency the visitor types in. */
 const inCurrency = (key) => computed({
-  get: () => (form[key] ? Math.round(convertNis(form[key], settings.currency, settings.config.fx)) : ''),
-  set: (value) => { form[key] = (Number(value) || 0) / convertNis(1, settings.currency, settings.config.fx); },
+  get: () => (form[key] ? Math.round(convertNis(form[key], currency.value, settings.config.fx)) : ''),
+  set: (value) => { form[key] = (Number(value) || 0) / convertNis(1, currency.value, settings.config.fx); },
 });
 const cash = inCurrency('cashNis');
 const monthly = inCurrency('monthlyNis');
@@ -59,7 +66,11 @@ const price = computed(() => maxPrice(input.value));
 const costs = computed(() => costsWithin(price.value, input.value));
 const matches = computed(() => matchCities(price.value, guide.value, input.value, cities.value));
 const unpriced = computed(() => cities.value.filter((c) => !guide.value.cities[c.key]).length);
-const money = (nis) => settings.money(Math.round(nis));
+const breakdown = computed(() => [
+  [t('calc.downPayment'), costs.value.downPayment], [t('budget.tax'), costs.value.purchaseTax],
+  [t('budget.fees'), costs.value.legalFees + costs.value.legalVat],
+  ...(costs.value.loan ? [[t('calc.loan'), costs.value.loan], [t('calc.payment'), costs.value.monthlyPayment]] : []),
+]);
 const decimal = (rooms) => rooms.replace('-', '–').replaceAll('.', locale.value === 'fr' ? ',' : '.');
 const upTo = (rooms) => decimal(rooms).split('–').at(-1);
 const costLink = (c) => ({ name: 'costs', query: { city: c.key, price: c.price, ltv: Math.floor(costsWithin(c.price, input.value).appliedLtv * 20) * 5 } });
@@ -104,12 +115,12 @@ async function send() {
         <div>
           <div class="grid grid-cols-[1fr_7rem] items-end gap-2">
             <label class="field">{{ t('budget.cash') }}<input v-model.lazy="cash" type="number" inputmode="numeric" min="0" step="any" class="input num" data-test="cash" /></label>
-            <select :value="settings.currency" class="input" :aria-label="t('app.currency')" @change="settings.setCurrency($event.target.value)">
-              <option v-for="c in CURRENCIES" :key="c" :value="c">{{ LABELS[c] }}</option>
+            <select v-model="currency" class="input" :aria-label="t('app.currency')">
+              <option v-for="(label, c) in CURRENCIES" :key="c" :value="c">{{ label }}</option>
             </select>
           </div>
           <p class="help mt-1">{{ t('budget.cashHelp') }}</p>
-          <p v-if="!valid" role="alert" class="mt-1 text-sm font-semibold text-mark">{{ t('budget.badCash', { min: money(MIN_CASH), max: money(MAX_CASH) }) }}</p>
+          <p v-if="!valid" role="alert" class="mt-1 text-sm font-semibold text-mark">{{ t('budget.badCash', { min: inTyped(MIN_CASH), max: inTyped(MAX_CASH) }) }}</p>
         </div>
         <div>
           <label class="field">
@@ -135,11 +146,13 @@ async function send() {
         <section aria-live="polite">
           <div class="bg-mark px-4 py-4">
             <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.1em]">{{ t('budget.max') }}</h2>
-            <p class="num mt-1 text-4xl font-semibold sm:text-5xl" data-test="max">{{ money(price) }}</p>
+            <p class="num mt-1 text-4xl font-semibold sm:text-5xl" data-test="max">{{ settings.money(price) }}</p>
+            <p class="mt-1 text-lg" data-test="max-converted">{{ settings.converted(price) }}</p>
           </div>
-          <p class="mt-3 text-sm leading-relaxed">{{ t('budget.breakdown', { tax: money(costs.purchaseTax), fees: money(costs.legalFees + costs.legalVat) }) }}
-            <template v-if="costs.loan">{{ t('budget.loan', { loan: money(costs.loan), payment: money(costs.monthlyPayment), rate: formatPercent(DEFAULT_ASSUMPTIONS.mortgageRate, locale), years: DEFAULT_ASSUMPTIONS.mortgageYears }) }}</template>
-          </p>
+          <dl class="mt-2 text-sm">
+            <div v-for="[label, value] in breakdown" :key="label" class="leader border-b border-line py-2"><dt>{{ label }}</dt><dd class="text-right"><PriceTag :nis="Math.round(value)" /></dd></div>
+          </dl>
+          <p v-if="costs.loan" class="help mt-1">{{ t('costs.mortgageHelp', { rate: formatPercent(DEFAULT_ASSUMPTIONS.mortgageRate, locale), years: DEFAULT_ASSUMPTIONS.mortgageYears }) }}</p>
         </section>
 
         <section aria-labelledby="within">
@@ -154,7 +167,7 @@ async function send() {
               </div>
               <div class="sm:text-right">
                 <p class="font-semibold">{{ t('budget.upTo', { rooms: upTo(c.rooms) }) }}</p>
-                <p class="text-sm"><span class="num">{{ money(c.price) }}</span> {{ t('budget.average') }} · <RouterLink :to="costLink(c)" class="link">{{ t('budget.details') }}</RouterLink></p>
+                <p class="text-sm"><PriceTag :nis="c.price" inline /> {{ t('budget.average') }} · <RouterLink :to="costLink(c)" class="link">{{ t('budget.details') }}</RouterLink></p>
               </div>
             </li>
           </ul>
@@ -165,7 +178,7 @@ async function send() {
           <ul class="mt-3 divide-y divide-line border-y border-line text-sm">
             <li v-for="c in matches.above.slice(0, ABOVE_SHOWN)" :key="c.key" class="flex flex-wrap justify-between gap-x-6 gap-y-1 py-2">
               <RouterLink :to="{ name: 'city', params: { id: c.key } }" class="link font-semibold">{{ c[locale] }}</RouterLink>
-              <span>{{ t('budget.missing', { rooms: upTo(c.rooms), amount: money(c.missing) }) }}</span>
+              <span>{{ t('budget.missing', { rooms: upTo(c.rooms) }) }} <PriceTag :nis="Math.round(c.missing)" inline /></span>
             </li>
           </ul>
         </section>
