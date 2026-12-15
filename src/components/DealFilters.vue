@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { useSettingsStore } from '@/stores/settings';
 
 const filters = defineModel({ type: Object, required: true });
+defineProps({ price: Boolean }); // only listings have a price
 defineEmits(['reset']);
 const { t } = useI18n();
 const settings = useSettingsStore();
@@ -12,7 +13,8 @@ const ON = { A: 'has-checked:bg-tier-a', B: 'has-checked:bg-tier-b', C: 'has-che
 
 <template>
   <form
-    class="grid border-y-2 border-rule sm:grid-cols-2 lg:grid-cols-[auto_1fr_1fr_1.2fr_auto] [&>*]:border-line [&>*]:px-4 [&>*]:py-3 max-lg:[&>*]:border-b lg:[&>*+*]:border-l"
+    :class="price ? 'lg:grid-cols-[auto_1fr_1fr_1.2fr_auto]' : 'lg:grid-cols-[auto_1fr_1.2fr_auto]'"
+    class="grid border-y-2 border-rule sm:grid-cols-2 [&>*]:border-line [&>*]:px-4 [&>*]:py-3 max-lg:[&>*]:border-b lg:[&>*+*]:border-l"
     :aria-label="t('filters.title')" @submit.prevent
   >
     <fieldset>
@@ -26,7 +28,7 @@ const ON = { A: 'has-checked:bg-tier-a', B: 'has-checked:bg-tier-b', C: 'has-che
         </label>
       </div>
     </fieldset>
-    <label class="field">{{ t('filters.maxPrice') }}
+    <label v-if="price" class="field">{{ t('filters.maxPrice') }}
       <input v-model.number.lazy="filters.maxPrice" type="number" min="0" max="1500000" step="50000" class="input num" />
     </label>
     <label class="field">{{ t('filters.city') }}

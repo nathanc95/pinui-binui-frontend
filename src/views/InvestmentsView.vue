@@ -3,6 +3,7 @@ import { computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import DealCard from '@/components/DealCard.vue';
 import DealFilters from '@/components/DealFilters.vue';
+import PlannedCard from '@/components/PlannedCard.vue';
 import RiskBanner from '@/components/RiskBanner.vue';
 import YearsBar from '@/components/YearsBar.vue';
 import { useDealsStore } from '@/stores/deals';
@@ -20,7 +21,7 @@ function load() {
 }
 watch(deals.filters, load, { immediate: true });
 
-const byTier = computed(() => TIERS.map((tier) => [tier, deals.items.filter((d) => d.tier === tier).length]));
+const byTier = computed(() => TIERS.map((tier) => [tier, deals.planned.tierCounts[tier] ?? 0]));
 const thisYear = new Date().getFullYear();
 </script>
 
@@ -36,10 +37,10 @@ const thisYear = new Date().getFullYear();
       <div class="border-t-2 border-rule pt-3" aria-live="polite">
         <p class="flex items-baseline justify-between">
           <span class="kicker">{{ t('list.onFile') }}</span>
-          <span class="num text-5xl font-semibold">{{ deals.status === 'ready' ? deals.items.length : '··' }}</span>
+          <span class="num text-5xl font-semibold">{{ deals.status === 'ready' ? deals.planned.total : '··' }}</span>
         </p>
-        <p class="sr-only">{{ deals.status === 'ready' ? t('list.count', deals.items.length) : t('app.loading') }}</p>
-        <div v-if="deals.items.length" class="mt-3 flex h-7" aria-hidden="true">
+        <p class="sr-only">{{ deals.status === 'ready' ? t('list.count', deals.planned.total) : t('app.loading') }}</p>
+        <div v-if="deals.planned.total" class="mt-3 flex h-7" aria-hidden="true">
           <span
             v-for="[tier, n] in byTier.filter(([, n]) => n)" :key="tier" :class="BG[tier]"
             class="flex items-center justify-center font-mono text-[11px] font-semibold text-white" :style="{ flexGrow: n }"
@@ -49,13 +50,15 @@ const thisYear = new Date().getFullYear();
     </section>
 
     <RiskBanner />
-    <DealFilters v-model="deals.filters" @reset="deals.reset()" />
+    <DealFilters v-model="deals.filters" :price="deals.hasListings" @reset="deals.reset()" />
 
     <div v-if="deals.status === 'error'" role="alert" class="border border-ink p-8 text-center">
       <p>{{ t('list.error') }}</p>
       <button type="button" class="btn mt-4" @click="load">{{ t('app.retry') }}</button>
     </div>
-    <section v-else :aria-label="t('list.title')">
+    <template v-else>
+    <section v-if="deals.hasListings" :aria-label="t('list.forSale')">
+      <h2 class="display mb-4 text-3xl">{{ t('list.forSale') }}</h2>
       <div class="register-row kicker hidden grid-cols-[3rem_1fr] border-b-2 border-rule pb-2 lg:grid" aria-hidden="true">
         <span class="text-center">{{ t('filters.tierShort') }}</span>
         <span class="px-4">{{ t('list.columns.deal') }}</span>
@@ -71,8 +74,32 @@ const thisYear = new Date().getFullYear();
       </div>
       <p v-if="deals.status !== 'ready'" class="py-10 text-center font-mono text-sm text-muted">{{ t('app.loading') }}</p>
       <DealCard v-for="deal in deals.items" :key="deal.opportunityId" :deal="deal" />
-      <p v-if="deals.status === 'ready' && !deals.items.length" class="border-b border-line py-12 text-center text-muted">{{ t('list.empty') }}</p>
+      <p v-if="deals.status === 'ready' && !deals.items.length" class="border-b border-line py-12 text-center text-muted">{{ t('list.emptyForSale') }}</p>
     </section>
+
+    <section :aria-label="t('list.planned')">
+      <h2 v-if="deals.hasListings" class="display mb-4 text-3xl">{{ t('list.planned') }}</h2>
+      <div class="planned-row kicker hidden border-b-2 border-rule pb-2 lg:grid" aria-hidden="true">
+        <span class="text-center">{{ t('filters.tierShort') }}</span>
+        <span class="px-4">{{ t('list.columns.complex') }}</span>
+        <span class="px-4">{{ t('projects.facts.units') }}</span>
+        <span class="px-4">{{ t('list.columns.score') }}</span>
+        <span class="px-4">
+          {{ t('deal.timeToKeys') }}
+          <YearsBar :range="{ min: 0, max: 0 }" axis :start-year="thisYear" class="mt-1 [&>div:first-child]:hidden" />
+        </span>
+      </div>
+      <p v-if="deals.status !== 'ready'" class="py-10 text-center font-mono text-sm text-muted">{{ t('app.loading') }}</p>
+      <template v-else>
+        <PlannedCard v-for="complex in deals.planned.items" :key="complex.complexId" :complex="complex" />
+        <p v-if="!deals.planned.total" class="border-b border-line py-12 text-center text-muted">{{ t('list.empty') }}</p>
+        <div v-else class="mt-6 text-center">
+          <p class="kicker">{{ t('list.shown', { shown: deals.planned.items.length, total: deals.planned.total }) }}</p>
+          <button v-if="deals.planned.items.length < deals.planned.total" type="button" class="btn mt-3" :disabled="deals.loadingMore" @click="deals.loadMore()">{{ t('list.more') }}</button>
+        </div>
+      </template>
+    </section>
+    </template>
   </div>
 </template>
 

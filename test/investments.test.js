@@ -1,0 +1,70 @@
+import { flushPromises, mount } from '@vue/test-utils';
+import { createPinia, setActivePinia } from 'pinia';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { i18n, setLocale } from '@/i18n';
+import InvestmentsView from '@/views/InvestmentsView.vue';
+
+const complex = (id) => ({
+  complexId: id, complexName: `C${id}`, cityKey: 'haifa', cityName: { en: 'Haifa', fr: 'Haïfa' }, statutoryStatus: 'approved_taba',
+  existingUnits: 50, proposedUnits: 250, multiplier: 5, tier: 'B', totalScore: 68, flags: [],
+  estimatedYearsToKeys: { min: 5, max: 8, openEnded: false, label: '5–8' },
+});
+const deal = {
+  opportunityId: 'd1', cityName: { en: 'Haifa', fr: 'Haïfa' }, status: 'active', tier: 'B', totalScore: 60, flags: [], price: { nis: 1_200_000 },
+  multiplier: 4, permitPercent: 0, estimatedYearsToKeys: { min: 5, max: 8, openEnded: false, label: '5–8' },
+};
+let listings;
+let urls;
+
+beforeEach(() => {
+  setLocale('en');
+  listings = [];
+  urls = [];
+  vi.stubGlobal('fetch', vi.fn(async (input) => {
+    const url = new URL(input, 'http://local');
+    urls.push(url);
+    const body = {
+      '/api/investments/config': { fx: { nisPerUsd: 3, nisPerEur: 4 }, cities: [] },
+      '/api/investments/opportunities': { items: listings, total: listings.length },
+      '/api/investments/complexes': { items: [complex(url.searchParams.get('offset') ? '2' : '1')], total: 2, tierCounts: { B: 2 } },
+    }[url.pathname];
+    return new Response(JSON.stringify(body));
+  }));
+});
+afterEach(() => vi.unstubAllGlobals());
+
+async function show() {
+  const pinia = createPinia();
+  setActivePinia(pinia);
+  const w = mount(InvestmentsView, { global: { plugins: [pinia, i18n], stubs: { RouterLink: { template: '<a><slot /></a>' } } } });
+  await flushPromises();
+  return w;
+}
+
+describe('deals page', () => {
+  it('shows official planned projects, a page at a time, and no price when nothing is for sale', async () => {
+    const w = await show();
+    expect(w.text()).toContain('C1');
+    expect(w.text()).not.toContain('Maximum price');
+    expect(w.text()).not.toContain('Apartments for sale');
+    await w.findAll('button').find((b) => b.text() === 'Show more').trigger('click');
+    await flushPromises();
+    expect(urls.at(-1).searchParams.get('offset')).toBe('1');
+    expect(w.findAll('article')).toHaveLength(2);
+    expect(w.findAll('button').some((b) => b.text() === 'Show more')).toBe(false);
+  });
+
+  it('sends the filters to the server', async () => {
+    const w = await show();
+    await w.find('input[value=B]').setValue(true);
+    await flushPromises();
+    expect(urls.findLast((u) => u.pathname.endsWith('/complexes')).searchParams.get('tier')).toBe('B');
+  });
+
+  it('puts apartments for sale first, with the price filter, when there are some', async () => {
+    listings = [deal];
+    const w = await show();
+    expect(w.text()).toContain('Maximum price');
+    expect(w.text().indexOf('Apartments for sale')).toBeLessThan(w.text().indexOf('C1'));
+  });
+});

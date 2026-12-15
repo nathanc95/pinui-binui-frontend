@@ -35,21 +35,27 @@
     "tierShort": "Niveau"
   },
   "list": {
-    "title": "Renouvellement urbain à moins de 1,5 M ₪",
-    "count": "Aucune opportunité | 1 opportunité | {count} opportunités",
-    "empty": "Aucune opportunité ne correspond à ces filtres. Élargissez le prix, le niveau ou le score.",
-    "error": "Les opportunités n'ont pas pu être chargées.",
+    "title": "Immeubles en attente de renouvellement",
+    "count": "Aucun projet | 1 projet | {count} projets",
+    "empty": "Aucun projet en préparation ne correspond à ces filtres. Essayez une autre ville, un autre niveau ou un score plus bas. Les projets qui ont déjà leurs permis figurent sur la page des projets réels.",
+    "error": "Les projets n'ont pas pu être chargés.",
     "kicker": "Registre · périmètres officiels de data.gov.il",
-    "lede": "Chaque appartement est rattaché à son périmètre officiel de renouvellement urbain et noté sur 100 selon la distance réelle qui sépare le projet des nouvelles clés.",
-    "onFile": "Opportunités au registre",
+    "lede": "Les projets officiels de renouvellement urbain encore en préparation, notés sur 100 selon la distance réelle qui les sépare des nouvelles clés. Ce sont des projets, pas des appartements à vendre : ouvrez-en un et interrogez-nous.",
+    "onFile": "Projets en préparation",
     "columns": {
       "deal": "Ville",
       "score": "Score /100",
       "multiplier": "Densité",
       "permits": "Permis",
-      "keys": "Clés dans"
+      "keys": "Clés dans",
+      "complex": "Projet"
     },
-    "seeProjects": "Voir les projets déjà en chantier"
+    "seeProjects": "Voir les projets déjà en chantier",
+    "forSale": "Appartements à vendre",
+    "emptyForSale": "Aucun appartement à vendre ne correspond à ces filtres.",
+    "planned": "Projets en préparation",
+    "shown": "{shown} sur {total} affichés",
+    "more": "Afficher plus"
   },
   "tiers": {
     "A": "Travaux / Permis délivrés",

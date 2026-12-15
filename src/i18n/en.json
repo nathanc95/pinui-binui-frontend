@@ -35,21 +35,27 @@
     "tierShort": "Tier"
   },
   "list": {
-    "title": "Urban renewal deals under ₪1.5M",
-    "count": "No deals | 1 deal | {count} deals",
-    "empty": "No deal matches these filters. Widen the price, tier or score.",
-    "error": "The deals could not be loaded.",
+    "title": "Buildings planned for renewal",
+    "count": "No projects | 1 project | {count} projects",
+    "empty": "No planned project matches these filters. Try another city, tier or a lower score. Projects that already have permits are on the Real projects page.",
+    "error": "The projects could not be loaded.",
     "kicker": "Register · official complexes from data.gov.il",
-    "lede": "Every apartment is matched to its official urban renewal complex and scored out of 100 on how far the project really is from new keys.",
-    "onFile": "Deals on file",
+    "lede": "Official urban renewal projects that are still being planned, scored out of 100 on how far they really are from new keys. These are projects, not apartments for sale: open one and ask us about it.",
+    "onFile": "Planned projects",
     "columns": {
       "deal": "City",
       "score": "Score /100",
       "multiplier": "Density",
       "permits": "Permits",
-      "keys": "Keys in"
+      "keys": "Keys in",
+      "complex": "Project"
     },
-    "seeProjects": "See projects already being built"
+    "seeProjects": "See projects already being built",
+    "forSale": "Apartments for sale",
+    "emptyForSale": "No apartment for sale matches these filters.",
+    "planned": "Planned projects",
+    "shown": "{shown} of {total} shown",
+    "more": "Show more"
   },
   "tiers": {
     "A": "Execution / Permitted",

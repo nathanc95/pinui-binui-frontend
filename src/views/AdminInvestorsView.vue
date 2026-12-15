@@ -52,7 +52,7 @@ async function toggle(person) {
             <p class="help mt-1">
               {{ formatDate(lead.createdAt, locale) }} · {{ lead.locale.toUpperCase() }} ·
               <RouterLink v-if="lead.opportunityId" :to="{ name: 'admin-edit', params: { id: lead.opportunityId } }" class="link">{{ t('admin.columns.deal') }}</RouterLink>
-              <RouterLink v-else :to="{ name: 'projects', query: { complex: lead.complexId } }" class="link"><bdi dir="auto">{{ lead.complexName }}</bdi> · {{ t('admin.people.project') }}</RouterLink>
+              <RouterLink v-else :to="{ name: 'complex', params: { id: lead.complexId } }" class="link"><bdi dir="auto">{{ lead.complexName }}</bdi> · {{ t('admin.people.project') }}</RouterLink>
             </p>
             <p v-if="lead.notification !== 'sent'" class="text-xs text-tier-d">{{ t('admin.people.emailFailed') }}</p>
           </li>
