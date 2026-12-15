@@ -22,6 +22,7 @@ export const router = createRouter({
     { path: '/projects', name: 'projects', component: ProjectsView },
     { path: '/cities', name: 'cities', component: () => import('@/views/CitiesView.vue') },
     { path: '/cities/:id', name: 'city', component: () => import('@/views/CityView.vue'), props: true },
+    { path: '/budget', name: 'budget', component: () => import('@/views/BudgetView.vue') },
     { path: '/costs', name: 'costs', component: () => import('@/views/CostsView.vue') },
     { path: '/alerts', name: 'alerts', component: () => import('@/views/AlertsView.vue') },
     { path: '/login', name: 'login', component: () => import('@/views/LoginView.vue') },
@@ -43,7 +44,7 @@ router.beforeEach(async (to) => {
   return true;
 });
 
-const COUNTED = ['projects', 'investments', 'deal', 'complex', 'cities', 'city', 'costs', 'alerts', 'login'];
+const COUNTED = ['projects', 'investments', 'deal', 'complex', 'cities', 'city', 'costs', 'budget', 'alerts', 'login'];
 let titled = document.documentElement.dataset.rendered === locale.value; // the server already named the first page
 router.afterEach((to, from, failure) => {
   // A filter change stays on the same page.

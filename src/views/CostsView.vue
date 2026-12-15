@@ -163,6 +163,6 @@ async function send() {
     </div>
 
     <RiskBanner />
-    <p><RouterLink :to="{ name: 'investments', query: form.city ? { city: form.city } : {} }" class="btn">{{ t('costs.seeProjects') }} →</RouterLink></p>
+    <p class="flex flex-wrap gap-3"><RouterLink to="/budget" class="btn btn-primary">{{ t('budget.link') }} →</RouterLink><RouterLink :to="{ name: 'investments', query: form.city ? { city: form.city } : {} }" class="btn">{{ t('costs.seeProjects') }} →</RouterLink></p>
   </div>
 </template>

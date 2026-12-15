@@ -9,7 +9,8 @@
       "signOut": "Déconnexion",
       "projects": "Projets réels",
       "costs": "Frais",
-      "cities": "Villes"
+      "cities": "Villes",
+      "budget": "Budget"
     },
     "language": "Langue",
     "currency": "Devise",
@@ -405,7 +406,8 @@
       "partner_intro": "Mise en relation avocat / prêt",
       "membership_access": "Accès membre",
       "project_info": "Informations sur un projet réel",
-      "cost_estimate": "Estimation des frais"
+      "cost_estimate": "Estimation des frais",
+      "budget_search": "Recherche par budget"
     }
   },
   "errors": {
@@ -542,7 +544,8 @@
     "city": "Projets Pinui-Binui à {city}",
     "complex": "{name}, {city} : projet de renouvellement urbain",
     "login": "Connexion",
-    "alerts": "Vos alertes"
+    "alerts": "Vos alertes",
+    "budget": "Que puis-je acheter en Israël avec mon budget ?"
   },
   "cities": {
     "title": "Projets par ville",
@@ -553,5 +556,41 @@
     "count": "Aucun projet officiel à {city}. | 1 projet officiel à {city}, selon la liste du gouvernement. | {count} projets officiels à {city}, selon la liste du gouvernement.",
     "planned": "Encore en préparation",
     "built": "En chantier ou avec permis"
+  },
+  "budget": {
+    "title": "Que puis-je acheter ?",
+    "link": "Trouver selon mon budget",
+    "lede": "Indiquez la somme dont vous disposez. Voyez le prix maximum qu'elle permet, taxes et frais compris, et les villes où le prix moyen convient.",
+    "cash": "Votre apport",
+    "cashHelp": "Tout ce que vous pouvez payer sans crédit : l'apport, la taxe et les frais.",
+    "badCash": "Saisissez un montant entre {min} et {max}.",
+    "enter": "Indiquez votre apport pour voir le résultat.",
+    "ltv": "Part maximale du crédit",
+    "noMortgage": "Sans crédit",
+    "monthly": "Mensualité maximale (facultatif)",
+    "noLimit": "Sans limite",
+    "monthlyHelp": "Dans la même devise. C'est la banque qui décide du montant qu'elle vous prête.",
+    "rooms": "Nombre de pièces",
+    "anySize": "Toutes les tailles",
+    "atLeast": "{rooms} ou plus",
+    "roomsHelp": "En Israël, le salon compte comme une pièce : 3 pièces signifie 2 chambres.",
+    "max": "Vous pourriez acheter jusqu'à",
+    "breakdown": "À ce prix, votre apport paie aussi {tax} de taxe d'acquisition et {fees} de frais juridiques.",
+    "loan": "Le prix comprend un crédit de {loan}, soit environ {payment} par mois (exemple : {rate} par an sur {years} ans).",
+    "within": "Aucune ville ne convient en moyenne | 1 ville convient à votre budget | {count} villes conviennent à votre budget",
+    "withinHelp": "Villes ayant des projets Pinui-Binui et dont le prix moyen officiel entre dans votre limite, {period}. Celles qui ont le plus de projets sont en premier.",
+    "none": "Les moyennes publiées dépassent ce budget. Certains appartements se vendent sous la moyenne, et les petites villes n'ont pas de moyenne publiée. Laissez votre email ci-dessous et notre équipe cherchera avec vous.",
+    "projects": "Aucun projet officiel | 1 projet officiel | {count} projets officiels",
+    "upTo": "Jusqu'à {rooms} pièces",
+    "average": "en moyenne",
+    "details": "Voir les frais",
+    "above": "Avec plus d'apport",
+    "missing": "Jusqu'à {rooms} pièces : il manque {amount} d'apport",
+    "warning": "Ce sont des moyennes pour toute la ville, pas le prix d'un appartement dans un projet. Certains coûtent moins, d'autres plus.",
+    "unpriced": "{count} autres villes ont des projets mais pas de prix moyen officiel, souvent parce qu'elles sont plus petites.",
+    "emailTitle": "Recevoir ce résultat par email",
+    "consent": "Votre email sert à vous envoyer le résultat et à vous répondre. Notre équipe reçoit une copie de vos chiffres.",
+    "button": "Envoyez-moi le résultat",
+    "sent": "Résultat envoyé. Vérifiez votre boîte de réception, et les indésirables s'il n'y est pas."
   }
 }

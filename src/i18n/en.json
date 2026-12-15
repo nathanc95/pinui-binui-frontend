@@ -9,7 +9,8 @@
       "signOut": "Sign out",
       "projects": "Real projects",
       "costs": "Costs",
-      "cities": "Cities"
+      "cities": "Cities",
+      "budget": "Budget"
     },
     "language": "Language",
     "currency": "Currency",
@@ -405,7 +406,8 @@
       "partner_intro": "Lawyer / mortgage introduction",
       "membership_access": "Membership access",
       "project_info": "Information about a real project",
-      "cost_estimate": "Cost estimate"
+      "cost_estimate": "Cost estimate",
+      "budget_search": "Budget search"
     }
   },
   "errors": {
@@ -542,7 +544,8 @@
     "city": "Pinui-Binui projects in {city}",
     "complex": "{name}, {city}: urban renewal project",
     "login": "Sign in",
-    "alerts": "Your alerts"
+    "alerts": "Your alerts",
+    "budget": "What can I buy in Israel with my budget?"
   },
   "cities": {
     "title": "Projects by city",
@@ -553,5 +556,41 @@
     "count": "No official projects in {city}. | 1 official project in {city}, from the government list. | {count} official projects in {city}, from the government list.",
     "planned": "Still being planned",
     "built": "Under construction or with permits"
+  },
+  "budget": {
+    "title": "What can I buy?",
+    "link": "Find what fits my budget",
+    "lede": "Enter the cash you have. See the highest price it covers, taxes and fees included, and the cities where the average price fits.",
+    "cash": "Cash you have",
+    "cashHelp": "Everything you can pay without a mortgage: the down payment, the tax and the fees.",
+    "badCash": "Enter an amount between {min} and {max}.",
+    "enter": "Enter your cash to see the result.",
+    "ltv": "Largest mortgage share",
+    "noMortgage": "No mortgage",
+    "monthly": "Highest monthly payment (optional)",
+    "noLimit": "No limit",
+    "monthlyHelp": "In the same currency. A bank decides how much it lends you.",
+    "rooms": "Number of rooms",
+    "anySize": "Any size",
+    "atLeast": "{rooms} or more",
+    "roomsHelp": "In Israel the living room counts as a room: 3 rooms means 2 bedrooms.",
+    "max": "You could buy up to",
+    "breakdown": "Your cash also pays {tax} of purchase tax and {fees} of legal fees at that price.",
+    "loan": "The price includes a mortgage of {loan}, about {payment} a month (example: {rate} a year over {years} years).",
+    "within": "No city fits on average | 1 city fits your budget | {count} cities fit your budget",
+    "withinHelp": "Cities with Pinui-Binui projects where the official average price is within your limit, {period}. The ones with the most projects come first.",
+    "none": "The published averages are above this budget. Some apartments sell below the average, and smaller cities have no published average. Leave your email below and our team will look with you.",
+    "projects": "No official projects | 1 official project | {count} official projects",
+    "upTo": "Up to {rooms} rooms",
+    "average": "on average",
+    "details": "See the costs",
+    "above": "With more cash",
+    "missing": "Up to {rooms} rooms: {amount} more cash needed",
+    "warning": "These are averages for whole cities, not the price of an apartment in a project. Some cost less, others more.",
+    "unpriced": "{count} more cities have projects but no official average price, often because they are smaller.",
+    "emailTitle": "Email me this result",
+    "consent": "We use your email to send the result and to answer you. Our team receives a copy of your figures.",
+    "button": "Send me the result",
+    "sent": "Result sent. Check your inbox, and the spam folder if it is not there."
   }
 }

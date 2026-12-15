@@ -75,6 +75,7 @@ const multiplier = (p) => (p.existingUnits && p.proposedUnits ? `×${formatNumbe
         <p class="kicker">{{ t('projects.kicker') }}</p>
         <h1 class="display mt-3 max-w-4xl break-words text-[2.6rem] sm:text-7xl">{{ t('projects.title') }}</h1>
         <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">{{ t('projects.lede') }}</p>
+        <RouterLink to="/budget" class="btn btn-primary mt-5 inline-block">{{ t('budget.link') }} →</RouterLink>
       </div>
       <dl v-if="data" class="grid grid-cols-2 border-t-2 border-rule">
         <div v-for="s in STAGES" :key="s" class="pt-3 [&+&]:border-l [&+&]:border-line [&+&]:pl-4">

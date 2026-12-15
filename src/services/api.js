@@ -63,6 +63,7 @@ export const investmentApi = {
   complexes: (query) => call('GET', '/investments/complexes', { query }),
   complex: (complexId) => call('GET', `/investments/complexes/${id(complexId)}`),
   contactAboutProject: (complexId, body) => call('POST', `/investments/projects/${id(complexId)}/contact`, { body }),
+  emailBudget: (body) => call('POST', '/investments/budget', { body }),
   cities: () => call('GET', '/investments/cities'),
   city: (key) => call('GET', `/investments/cities/${id(key)}`),
   visit: (body) => call('POST', '/investments/visit', { body }),

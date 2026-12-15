@@ -59,6 +59,7 @@ const navLink = 'font-mono text-xs font-semibold uppercase tracking-[0.12em] hov
           <RouterLink to="/projects" :class="navLink" class="hidden sm:inline">{{ t('app.nav.projects') }}</RouterLink>
           <RouterLink to="/investments" :class="navLink">{{ t('app.nav.deals') }}</RouterLink>
           <RouterLink to="/cities" :class="navLink" class="hidden lg:inline">{{ t('app.nav.cities') }}</RouterLink>
+          <RouterLink to="/budget" :class="navLink" class="hidden md:inline">{{ t('app.nav.budget') }}</RouterLink>
           <RouterLink to="/costs" :class="navLink" class="hidden sm:inline">{{ t('app.nav.costs') }}</RouterLink>
           <RouterLink v-if="auth.isAdmin" to="/admin" :class="navLink">{{ t('app.nav.admin') }}</RouterLink>
           <button v-if="auth.isSignedIn" type="button" :class="navLink" :title="auth.user.email" @click="signOut">{{ t('app.nav.signOut') }}</button>
