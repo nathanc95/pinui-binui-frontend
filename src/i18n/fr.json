@@ -8,7 +8,8 @@
       "signIn": "Connexion",
       "signOut": "Déconnexion",
       "projects": "Projets réels",
-      "costs": "Frais"
+      "costs": "Frais",
+      "cities": "Villes"
     },
     "language": "Langue",
     "currency": "Devise",
@@ -532,5 +533,25 @@
     "stopAll": "Arrêter toutes les alertes et supprimer mon adresse",
     "none": "Vous n'avez plus d'alerte, et votre adresse est supprimée de la liste d'alertes.",
     "expired": "Ce lien n'est plus valable. Suivez de nouveau un projet pour en recevoir un."
+  },
+  "titles": {
+    "projects": "Projets de renouvellement urbain en chantier en Israël",
+    "investments": "Projets Pinui-Binui prévus en Israël, notés",
+    "costs": "Frais d'achat d'un appartement en Israël pour un étranger",
+    "cities": "Projets Pinui-Binui par ville en Israël",
+    "city": "Projets Pinui-Binui à {city}",
+    "complex": "{name}, {city} : projet de renouvellement urbain",
+    "login": "Connexion",
+    "alerts": "Vos alertes"
+  },
+  "cities": {
+    "title": "Projets par ville",
+    "lede": "Toutes les villes israéliennes ayant un projet Pinui-Binui officiel, et leur nombre de projets.",
+    "search": "Trouver une ville",
+    "none": "Aucune ville ne correspond.",
+    "all": "Toutes les villes",
+    "count": "Aucun projet officiel à {city}. | 1 projet officiel à {city}, selon la liste du gouvernement. | {count} projets officiels à {city}, selon la liste du gouvernement.",
+    "planned": "Encore en préparation",
+    "built": "En chantier ou avec permis"
   }
 }

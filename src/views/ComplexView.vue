@@ -17,6 +17,7 @@ import WarningTags from '@/components/WarningTags.vue';
 import YearsBar from '@/components/YearsBar.vue';
 import { errorMessage } from '@/i18n';
 import { formatNumber } from '@/lib/format';
+import { setTitle } from '@/lib/title';
 import { investmentApi } from '@/services/api';
 
 // One official complex. Everything here is public government data plus our score.
@@ -33,7 +34,9 @@ async function load() {
   error.value = null;
   try {
     const found = await investmentApi.complex(id);
-    if (id === props.id) complex.value = found;
+    if (id !== props.id) return;
+    complex.value = found;
+    setTitle(t('titles.complex', { name: found.complexNameLatin ?? found.complexName, city: found.cityName[locale.value] }));
   } catch (err) {
     if (id === props.id) error.value = err;
   }
@@ -57,7 +60,7 @@ watch(() => props.id, load, { immediate: true });
           <div class="min-w-0">
             <p class="kicker">{{ t('projects.complexNo', { id: complex.complexId }) }} · {{ t(`statuses.${complex.statutoryStatus}`) }}</p>
             <h1 class="mt-3 text-4xl font-bold leading-tight break-words sm:text-6xl"><ProjectName :project="complex" /></h1>
-            <p class="display mt-2 text-3xl text-muted">{{ complex.cityName[locale] }}</p>
+            <p class="display mt-2 text-3xl text-muted"><RouterLink v-if="complex.cityKey" :to="{ name: 'city', params: { id: complex.cityKey } }" class="underline decoration-1 underline-offset-4 hover:text-ink">{{ complex.cityName[locale] }}</RouterLink><template v-else>{{ complex.cityName[locale] }}</template></p>
           </div>
           <TierBadge :tier="complex.tier" stamp class="mt-2 bg-paper/80" />
         </div>

@@ -1,4 +1,5 @@
-# Same setup as gtiproperty-frontend: private S3 bucket, CloudFront, ACM certificate, Route 53 record.
+# Like gtiproperty-frontend (private S3 bucket, CloudFront, ACM certificate, Route 53 record), except that
+# pages come from the `pages` function of pinui-binui-backend, with the plain site in S3 as a fallback.
 # `npm run build` first: deploying uploads dist/ and clears the CloudFront cache.
 service: pinui-binui-app
 frameworkVersion: ">=4.0.0"
@@ -18,6 +19,7 @@ custom:
   # us-east-1, covers pinuibinui.app and *.pinuibinui.app
   certificateArn: arn:aws:acm:us-east-1:615299769886:certificate/54f0d906-f8c4-458c-af9d-fee268fc4b79
   siteBucket: pinuibinui.app
+  pagesDomain: gx904coawl.execute-api.eu-west-1.amazonaws.com # pinui-binui-backend
 
   s3Sync:
     - bucketName: ${self:custom.siteBucket}
@@ -74,7 +76,6 @@ resources:
         DistributionConfig:
           Enabled: true
           Comment: pinui-binui-app-${sls:stage}
-          DefaultRootObject: index.html
           Aliases:
             - ${self:custom.domainName}
           ViewerCertificate:
@@ -86,15 +87,42 @@ resources:
               DomainName: !GetAtt SiteBucket.RegionalDomainName
               S3OriginConfig: {}
               OriginAccessControlId: !GetAtt OriginAccessControl.Id
+            - Id: pages
+              DomainName: ${self:custom.pagesDomain}
+              CustomOriginConfig: { OriginProtocolPolicy: https-only, OriginSSLProtocols: [TLSv1.2] }
+          OriginGroups:
+            Quantity: 1
+            Items:
+              - Id: pages-or-site
+                FailoverCriteria: { StatusCodes: { Quantity: 4, Items: [500, 502, 503, 504] } }
+                Members: { Quantity: 2, Items: [{ OriginId: pages }, { OriginId: site }] }
+          CacheBehaviors:
+            - &files
+              PathPattern: /assets/*
+              TargetOriginId: site
+              ViewerProtocolPolicy: redirect-to-https
+              Compress: true
+              CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6 # AWS managed: CachingOptimized
+              ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03 # AWS managed: SecurityHeadersPolicy
+            - <<: *files
+              PathPattern: /favicon.svg
+            - <<: *files
+              PathPattern: /index.html
           DefaultCacheBehavior:
-            TargetOriginId: site
+            TargetOriginId: pages-or-site
             ViewerProtocolPolicy: redirect-to-https
             Compress: true
-            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6 # AWS managed: CachingOptimized
+            # The page depends on the country and on the language chosen before. How long it is kept is set by the function.
+            ForwardedValues:
+              QueryString: true
+              Headers: [CloudFront-Viewer-Country]
+              Cookies: { Forward: whitelist, WhitelistedNames: [pinui_lang] }
+            MinTTL: 0
+            DefaultTTL: 0
+            MaxTTL: 86400
             ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03 # AWS managed: SecurityHeadersPolicy
-          CustomErrorResponses: # client-side routes fall back to index.html
+          CustomErrorResponses: # S3 answers 403 for a page when it stands in for the function
             - { ErrorCode: 403, ResponseCode: 200, ResponsePagePath: /index.html, ErrorCachingMinTTL: 0 }
-            - { ErrorCode: 404, ResponseCode: 200, ResponsePagePath: /index.html, ErrorCachingMinTTL: 0 }
     DNSRecord:
       Type: AWS::Route53::RecordSet
       Properties:

@@ -8,7 +8,8 @@
       "signIn": "Sign in",
       "signOut": "Sign out",
       "projects": "Real projects",
-      "costs": "Costs"
+      "costs": "Costs",
+      "cities": "Cities"
     },
     "language": "Language",
     "currency": "Currency",
@@ -532,5 +533,25 @@
     "stopAll": "Stop all alerts and delete my address",
     "none": "You have no more alerts, and we have deleted your address from the alert list.",
     "expired": "This link is no longer valid. Follow a project again to get a new one."
+  },
+  "titles": {
+    "projects": "Urban renewal projects being built in Israel",
+    "investments": "Planned Pinui-Binui projects in Israel, scored",
+    "costs": "Cost of buying an apartment in Israel as a foreigner",
+    "cities": "Pinui-Binui projects by city in Israel",
+    "city": "Pinui-Binui projects in {city}",
+    "complex": "{name}, {city}: urban renewal project",
+    "login": "Sign in",
+    "alerts": "Your alerts"
+  },
+  "cities": {
+    "title": "Projects by city",
+    "lede": "Every Israeli city with an official Pinui-Binui project, and how many it has.",
+    "search": "Find a city",
+    "none": "No city matches.",
+    "all": "All cities",
+    "count": "No official projects in {city}. | 1 official project in {city}, from the government list. | {count} official projects in {city}, from the government list.",
+    "planned": "Still being planned",
+    "built": "Under construction or with permits"
   }
 }

@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
-import { LANGUAGES, setLocale } from '@/i18n';
+import { LANGUAGES, switchLanguage } from '@/lib/language';
 import { useAuthStore } from '@/stores/auth';
 import { CURRENCIES, useSettingsStore } from '@/stores/settings';
 
@@ -40,7 +40,7 @@ const navLink = 'font-mono text-xs font-semibold uppercase tracking-[0.12em] hov
         <div role="group" :aria-label="t('app.language')" class="flex">
           <button
             v-for="l in LANGUAGES" :key="l" type="button" :aria-pressed="locale === l" :lang="l"
-            :class="toggle(locale === l)" @click="setLocale(l)"
+            :class="toggle(locale === l)" @click="switchLanguage(l)"
           >{{ l }}</button>
         </div>
       </div>
@@ -58,6 +58,7 @@ const navLink = 'font-mono text-xs font-semibold uppercase tracking-[0.12em] hov
         <nav class="flex items-center gap-3 sm:gap-5">
           <RouterLink to="/projects" :class="navLink" class="hidden sm:inline">{{ t('app.nav.projects') }}</RouterLink>
           <RouterLink to="/investments" :class="navLink">{{ t('app.nav.deals') }}</RouterLink>
+          <RouterLink to="/cities" :class="navLink" class="hidden lg:inline">{{ t('app.nav.cities') }}</RouterLink>
           <RouterLink to="/costs" :class="navLink" class="hidden sm:inline">{{ t('app.nav.costs') }}</RouterLink>
           <RouterLink v-if="auth.isAdmin" to="/admin" :class="navLink">{{ t('app.nav.admin') }}</RouterLink>
           <button v-if="auth.isSignedIn" type="button" :class="navLink" :title="auth.user.email" @click="signOut">{{ t('app.nav.signOut') }}</button>

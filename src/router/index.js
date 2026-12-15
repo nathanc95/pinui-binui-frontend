@@ -1,9 +1,18 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import { i18n } from '@/i18n';
+import { pathIn } from '@/lib/language';
+import { setTitle } from '@/lib/title';
+import { countVisit } from '@/services/visits';
 import { useAuthStore } from '@/stores/auth';
 import ProjectsView from '@/views/ProjectsView.vue';
 
+const { t, te, locale } = i18n.global;
+// Every address below is relative to /fr for French. The server normally sent the visitor there already.
+const address = pathIn(locale.value, location.pathname);
+if (address !== location.pathname) history.replaceState(null, '', address + location.search + location.hash);
+
 export const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory(locale.value === 'fr' ? '/fr/' : '/'),
   scrollBehavior: (_to, _from, saved) => saved ?? { top: 0 },
   routes: [
     { path: '/', redirect: '/projects' },
@@ -11,6 +20,8 @@ export const router = createRouter({
     { path: '/investments/:id', name: 'deal', component: () => import('@/views/DealDetailView.vue'), props: true },
     { path: '/complexes/:id', name: 'complex', component: () => import('@/views/ComplexView.vue'), props: true },
     { path: '/projects', name: 'projects', component: ProjectsView },
+    { path: '/cities', name: 'cities', component: () => import('@/views/CitiesView.vue') },
+    { path: '/cities/:id', name: 'city', component: () => import('@/views/CityView.vue'), props: true },
     { path: '/costs', name: 'costs', component: () => import('@/views/CostsView.vue') },
     { path: '/alerts', name: 'alerts', component: () => import('@/views/AlertsView.vue') },
     { path: '/login', name: 'login', component: () => import('@/views/LoginView.vue') },
@@ -30,4 +41,14 @@ router.beforeEach(async (to) => {
   if (to.meta.admin && !auth.isSignedIn) return { name: 'login', query: { redirect: to.fullPath } };
   if (to.meta.admin && !auth.isAdmin) return { name: 'projects' };
   return true;
+});
+
+const COUNTED = ['projects', 'investments', 'deal', 'complex', 'cities', 'city', 'costs', 'alerts', 'login'];
+let titled = document.documentElement.dataset.rendered === locale.value; // the server already named the first page
+router.afterEach((to, from, failure) => {
+  // A filter change stays on the same page.
+  if (failure || (to.name === from.name && to.path === from.path)) return;
+  if (!titled && te(`titles.${to.name}`) && !to.params.id) setTitle(t(`titles.${to.name}`));
+  titled = false;
+  if (COUNTED.includes(to.name) && !useAuthStore().isAdmin) countVisit(to, locale.value);
 });
