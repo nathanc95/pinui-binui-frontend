@@ -1,6 +1,7 @@
 <script setup>
 import { useI18n } from 'vue-i18n';
 import { formatNumber } from '@/lib/format';
+import ProjectName from './ProjectName.vue';
 import ScoreGauge from './ScoreGauge.vue';
 import WarningTags from './WarningTags.vue';
 import YearsBar from './YearsBar.vue';
@@ -21,7 +22,7 @@ const n = (value) => (value ? formatNumber(value, locale.value) : '–');
     <div class="min-w-0 px-4 pt-3.5 lg:py-3.5">
       <h2 class="text-lg font-bold leading-snug">
         <RouterLink :to="{ name: 'complex', params: { id: complex.complexId } }" class="after:absolute after:inset-0 focus-visible:outline-none group-has-focus-visible:underline">
-          <bdi dir="auto">{{ complex.complexName }}</bdi>
+          <ProjectName :project="complex" />
         </RouterLink>
       </h2>
       <p class="kicker mt-1"><span class="text-ink">{{ complex.cityName[locale] }}</span> · {{ t(`statuses.${complex.statutoryStatus}`) }}</p>

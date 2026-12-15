@@ -47,6 +47,7 @@ const rows = computed(() => guide.value?.cities[props.city]?.map(([price, sales]
         </tr>
       </tbody>
     </table>
+    <p class="mt-4"><RouterLink :to="{ name: 'costs', query: { city } }" class="link text-sm font-semibold">{{ t('costs.link') }} →</RouterLink></p>
     <p class="help mt-3">
       {{ t('prices.note') }} <a :href="guide.sourceUrl" target="_blank" rel="noopener noreferrer" class="link">{{ t('prices.source') }} ↗</a>
     </p>

@@ -5,6 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import CityPriceGuide from '@/components/CityPriceGuide.vue';
 import DeveloperGuide from '@/components/DeveloperGuide.vue';
 import ProjectContact from '@/components/ProjectContact.vue';
+import ProjectName from '@/components/ProjectName.vue';
 import ProjectLinks from '@/components/ProjectLinks.vue';
 import ProjectMap from '@/components/ProjectMap.vue';
 import { errorMessage } from '@/i18n';
@@ -122,7 +123,7 @@ const multiplier = (p) => (p.existingUnits && p.proposedUnits ? `×${formatNumbe
               @click="choose(p)"
             >
               <span class="min-w-0">
-                <bdi class="block truncate font-semibold" dir="auto">{{ p.complexName }}</bdi>
+                <span class="block font-semibold"><ProjectName :project="p" truncate /></span>
                 <span class="kicker mt-0.5 block">{{ p.cityName[locale] }}</span>
               </span>
               <span class="num text-right text-sm">{{ n(p.existingUnits) }} → <strong>{{ n(p.proposedUnits) }}</strong></span>
@@ -137,7 +138,7 @@ const multiplier = (p) => (p.existingUnits && p.proposedUnits ? `×${formatNumbe
             <span class="inline-block size-2.5 align-middle" :class="selected.stage === 'execution' ? 'bg-ink' : 'border-2 border-ink'" aria-hidden="true" />
             {{ t(`projects.stage.${selected.stage}`) }} · {{ t('projects.complexNo', { id: selected.complexId }) }}
           </p>
-          <h2 class="mt-2 text-3xl font-bold leading-tight"><bdi dir="auto">{{ selected.complexName }}</bdi></h2>
+          <h2 class="mt-2 text-3xl font-bold leading-tight"><ProjectName :project="selected" /></h2>
           <p class="display mt-1 text-2xl text-muted">{{ selected.cityName[locale] }}</p>
         </header>
 

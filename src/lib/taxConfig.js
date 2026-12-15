@@ -1,8 +1,11 @@
 // Israeli tax and fee parameters, kept in one place so an adviser can review them.
 // Brackets are cumulative: each rate applies to the slice up to `upTo` NIS.
 export const TAX_CONFIG = {
-  // Date these values were entered. Confirm them with the Israel Tax Authority before launch.
-  asOf: '2026-12-03',
+  // Date these values were last checked. The emailed estimate uses the same ones
+  // (pinui-binui-backend, src/domain/costEstimate.js): change both together.
+  asOf: '2026-12-15',
+  // The 8%/10% rates are a temporary order, in force for purchases until this date.
+  nonResidentRateUntil: '2027-02-10',
 
   // Mas Rechisha for buyers who are not Israeli residents: 8% from the first shekel.
   nonResidentPurchaseTax: [

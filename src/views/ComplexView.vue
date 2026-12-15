@@ -5,6 +5,7 @@ import CityPriceGuide from '@/components/CityPriceGuide.vue';
 import DeveloperGuide from '@/components/DeveloperGuide.vue';
 import FileSection from '@/components/FileSection.vue';
 import ProjectContact from '@/components/ProjectContact.vue';
+import ProjectName from '@/components/ProjectName.vue';
 import ProjectLinks from '@/components/ProjectLinks.vue';
 import ProjectMap from '@/components/ProjectMap.vue';
 import RiskBanner from '@/components/RiskBanner.vue';
@@ -54,7 +55,7 @@ watch(() => props.id, load, { immediate: true });
         <div class="flex flex-wrap items-start justify-between gap-6">
           <div class="min-w-0">
             <p class="kicker">{{ t('projects.complexNo', { id: complex.complexId }) }} · {{ t(`statuses.${complex.statutoryStatus}`) }}</p>
-            <h1 class="mt-3 text-4xl font-bold leading-tight break-words sm:text-6xl"><bdi dir="auto">{{ complex.complexName }}</bdi></h1>
+            <h1 class="mt-3 text-4xl font-bold leading-tight break-words sm:text-6xl"><ProjectName :project="complex" /></h1>
             <p class="display mt-2 text-3xl text-muted">{{ complex.cityName[locale] }}</p>
           </div>
           <TierBadge :tier="complex.tier" stamp class="mt-2 bg-paper/80" />

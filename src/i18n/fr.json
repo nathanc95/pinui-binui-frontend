@@ -7,7 +7,8 @@
       "admin": "Admin",
       "signIn": "Connexion",
       "signOut": "Déconnexion",
-      "projects": "Projets réels"
+      "projects": "Projets réels",
+      "costs": "Frais"
     },
     "language": "Langue",
     "currency": "Devise",
@@ -402,7 +403,8 @@
       "interim_property_management": "Gestion locative",
       "partner_intro": "Mise en relation avocat / prêt",
       "membership_access": "Accès membre",
-      "project_info": "Informations sur un projet réel"
+      "project_info": "Informations sur un projet réel",
+      "cost_estimate": "Estimation des frais"
     }
   },
   "errors": {
@@ -487,5 +489,24 @@
     "all": "Tous les appartements",
     "note": "Appartements réellement vendus, neufs et anciens, hors ventes subventionnées par l'État. En Israël, le salon compte comme une pièce. Un tiret signale trop peu de ventes pour une publication.",
     "source": "Bureau central des statistiques, tableau 2.2"
+  },
+  "costs": {
+    "kicker": "Pour les acheteurs non résidents en Israël",
+    "title": "Le vrai coût total",
+    "lede": "Le prix ne dit pas tout. Voyez la somme à prévoir le jour de l'achat, taxe d'acquisition et frais compris, puis envoyez-vous le résultat.",
+    "noCity": "Choisir une ville (facultatif)",
+    "averageHelp": "Reprend le prix moyen des appartements vendus dans toute la ville, {period}. Ce n'est pas le prix d'un appartement précis : modifiez-le librement.",
+    "badPrice": "Indiquez un prix entre 100 000 ₪ et 50 000 000 ₪.",
+    "mortgageHelp": "Exemple : {rate} par an sur {years} ans. Votre banque fixera son propre taux.",
+    "rateNote": "Le taux de 8 % de la taxe d'acquisition est fixé pour les achats jusqu'au {date}. À notre connaissance, la suite n'a pas été annoncée.",
+    "notIncluded": "Non compris : honoraires d'agence, expertises, travaux et frais de change.",
+    "emailTitle": "Recevoir cette estimation par email",
+    "consent": "Votre email sert à envoyer l'estimation et à vous répondre. Notre équipe reçoit une copie de vos chiffres.",
+    "button": "M'envoyer l'estimation",
+    "sent": "Estimation envoyée. Consultez votre boîte de réception, ou les indésirables si elle n'y est pas.",
+    "saved": "Votre demande est bien reçue, mais l'email n'a pas pu partir. Notre équipe vous répondra.",
+    "seeProjects": "Voir les projets prévus",
+    "link": "Combien cela me coûterait-il au total ?",
+    "disclaimer": "Taux vérifiés le {date}. Ils évoluent, et votre pays de résidence peut aussi vous imposer. Il s'agit d'une illustration, pas d'un conseil fiscal, juridique ou financier."
   }
 }

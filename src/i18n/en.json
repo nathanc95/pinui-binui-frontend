@@ -7,7 +7,8 @@
       "admin": "Admin",
       "signIn": "Sign in",
       "signOut": "Sign out",
-      "projects": "Real projects"
+      "projects": "Real projects",
+      "costs": "Costs"
     },
     "language": "Language",
     "currency": "Currency",
@@ -402,7 +403,8 @@
       "interim_property_management": "Property management",
       "partner_intro": "Lawyer / mortgage introduction",
       "membership_access": "Membership access",
-      "project_info": "Information about a real project"
+      "project_info": "Information about a real project",
+      "cost_estimate": "Cost estimate"
     }
   },
   "errors": {
@@ -487,5 +489,24 @@
     "all": "All apartments",
     "note": "Apartments actually sold, new and existing, without government-subsidised sales. In Israel the living room counts as a room. A dash means too few sales to publish.",
     "source": "Central Bureau of Statistics, table 2.2"
+  },
+  "costs": {
+    "kicker": "For buyers who are not Israeli residents",
+    "title": "What it really costs",
+    "lede": "The price is not the whole bill. See the cash you need on the day you buy, with purchase tax and fees, then send the result to yourself.",
+    "noCity": "Choose a city (optional)",
+    "averageHelp": "Fills in the average price of apartments sold in the whole city, {period}. Not the price of a given apartment: change it freely.",
+    "badPrice": "Enter a price between ₪100,000 and ₪50,000,000.",
+    "mortgageHelp": "Example: {rate} a year over {years} years. Your bank will set its own rate.",
+    "rateNote": "The 8% purchase tax rate is set for purchases until {date}. What applies after that has not been announced, as far as we know.",
+    "notIncluded": "Not included: an estate agent's fee, surveys, renovation and currency exchange costs.",
+    "emailTitle": "Email me this estimate",
+    "consent": "We use your email to send the estimate and to answer you. Our team receives a copy of your figures.",
+    "button": "Send me the estimate",
+    "sent": "Estimate sent. Check your inbox, and the spam folder if it is not there.",
+    "saved": "We received your request, but the email could not be sent. Our team will get back to you.",
+    "seeProjects": "See planned projects",
+    "link": "What would it cost me in total?",
+    "disclaimer": "Tax rates checked on {date}. They change, and your home country may tax you as well. This is an illustration, not tax, legal or financial advice."
   }
 }

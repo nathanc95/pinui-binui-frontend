@@ -2,6 +2,7 @@
 import { ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { formatNumber } from '@/lib/format';
+import ProjectName from './ProjectName.vue';
 import { investmentApi } from '@/services/api';
 
 // Real complexes in the deal's city that are being built or have finished permitting.
@@ -34,7 +35,7 @@ const n = (value) => (value == null ? '–' : formatNumber(value, locale.value))
           <span class="kicker flex items-center gap-2">
             <span class="size-2.5" :class="p.stage === 'execution' ? 'bg-ink' : 'border-2 border-ink'" aria-hidden="true" />{{ t(`projects.stage.${p.stage}`) }}
           </span>
-          <bdi class="self-start text-lg font-semibold leading-snug" dir="auto">{{ p.complexName }}</bdi>
+          <span class="text-lg font-semibold leading-snug"><ProjectName :project="p" /></span>
           <span class="mt-auto flex items-baseline justify-between gap-3">
             <span class="num text-sm">{{ n(p.existingUnits) }} → <strong>{{ n(p.proposedUnits) }}</strong> <span class="text-muted">{{ t('projects.apartments') }}</span></span>
             <span class="font-mono text-xs font-semibold uppercase group-hover:underline">{{ t('projects.onMap') }} →</span>
