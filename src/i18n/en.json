@@ -459,14 +459,9 @@
     "seeAllInCity": "All real projects in this city ({count})",
     "contact": {
       "title": "Want to know more about this project?",
-      "text": "Tell us what you would like to know: who the developer is, the timetable, whether apartments nearby are for sale. Our team will look into it and get back to you in English or French.",
+      "text": "Leave your email and our team will look into it: who the developer is, the timetable, whether apartments nearby are for sale. We will get back to you in English or French.",
       "button": "Contact me about this project",
-      "signIn": "You will be asked to sign in or create a free account first, so we can reply to you.",
-      "as": "We will reply to {email}.",
-      "placeholder": "For example: who is the developer, and are apartments in this complex for sale?",
-      "share": "You may pass my name, email, phone and message to the developer of this project, so they can answer faster (optional).",
-      "sent": "Request received. We will email you.",
-      "already": "You already asked about this project. We will email you."
+      "sent": "Request received. We will email you."
     },
     "developer": {
       "title": "How to identify the developer yourself",

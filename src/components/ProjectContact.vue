@@ -1,46 +1,36 @@
 <script setup>
 import { reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useRoute } from 'vue-router';
 import { errorMessage } from '@/i18n';
 import { investmentApi } from '@/services/api';
 import { useAuthStore } from '@/stores/auth';
 
 const props = defineProps({ project: { type: Object, required: true } });
 const { t, locale } = useI18n();
-const auth = useAuthStore();
-const route = useRoute();
 
-// Coming back from sign-in with ?contact=1 opens the form straight away.
-const open = ref(route.query.contact === '1');
 const busy = ref(false);
 const error = ref('');
-const result = ref('');
-const form = reactive({ phone: '', message: '', shareWithDeveloper: false });
+const sent = ref(false);
+const form = reactive({ email: useAuthStore().user?.email ?? '', phone: '' });
 
 watch(() => props.project.complexId, () => {
-  open.value = false;
-  result.value = '';
+  sent.value = false;
   error.value = '';
 });
 
 async function send() {
+  const { complexId } = props.project;
   busy.value = true;
   error.value = '';
   try {
-    const res = await investmentApi.contactAboutProject(props.project.complexId, { ...form, locale: locale.value });
-    result.value = res.alreadyRequested ? 'already' : 'sent';
-    open.value = false;
+    await investmentApi.contactAboutProject(complexId, { ...form, locale: locale.value });
+    sent.value = complexId === props.project.complexId;
   } catch (err) {
     error.value = errorMessage(err);
   } finally {
     busy.value = false;
   }
 }
-const signInLink = () => ({
-  name: 'login',
-  query: { redirect: `/projects?complex=${props.project.complexId}&stage=${props.project.stage}&contact=1` },
-});
 </script>
 
 <template>
@@ -48,27 +38,15 @@ const signInLink = () => ({
     <h3 class="display text-2xl">{{ t('projects.contact.title') }}</h3>
     <p class="mt-2 text-sm leading-relaxed">{{ t('projects.contact.text') }}</p>
 
-    <p v-if="result" role="status" class="notice-ok mt-4 bg-sheet">{{ t(`projects.contact.${result}`) }}</p>
-    <template v-else-if="!auth.isSignedIn">
-      <RouterLink :to="signInLink()" class="btn btn-primary mt-4">{{ t('projects.contact.button') }} →</RouterLink>
-      <p class="help mt-2">{{ t('projects.contact.signIn') }}</p>
-    </template>
-    <button v-else-if="!open" type="button" class="btn btn-primary mt-4" @click="open = true">{{ t('projects.contact.button') }} →</button>
+    <p v-if="sent" role="status" class="notice-ok mt-4 bg-sheet">{{ t('projects.contact.sent') }}</p>
     <form v-else class="mt-4 space-y-3" @submit.prevent="send">
-      <p class="text-sm">{{ t('projects.contact.as', { email: auth.user.email }) }}</p>
-      <label class="field">{{ t('cta.phone') }}<input v-model="form.phone" type="tel" autocomplete="tel" maxlength="40" class="input" /></label>
-      <label class="field">{{ t('cta.message') }}
-        <textarea v-model="form.message" rows="3" maxlength="2000" class="input" :placeholder="t('projects.contact.placeholder')" />
-      </label>
-      <label class="flex items-start gap-2 text-sm leading-snug">
-        <input v-model="form.shareWithDeveloper" type="checkbox" class="mt-0.5 size-4 shrink-0" />{{ t('projects.contact.share') }}
-      </label>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <label class="field">{{ t('auth.email') }}<input v-model="form.email" type="email" required autocomplete="email" maxlength="254" class="input" /></label>
+        <label class="field">{{ t('cta.phone') }}<input v-model="form.phone" type="tel" autocomplete="tel" maxlength="40" class="input" /></label>
+      </div>
       <p class="help">{{ t('cta.consent') }}</p>
       <p v-if="error" role="alert" class="notice-error">{{ error }}</p>
-      <div class="flex gap-2">
-        <button type="submit" class="btn btn-primary flex-1" :disabled="busy">{{ t('cta.send') }}</button>
-        <button type="button" class="btn" @click="open = false">{{ t('app.cancel') }}</button>
-      </div>
+      <button type="submit" class="btn btn-primary" :disabled="busy">{{ t('projects.contact.button') }} →</button>
     </form>
   </section>
 </template>
