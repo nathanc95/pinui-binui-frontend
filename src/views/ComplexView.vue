@@ -1,6 +1,7 @@
 <script setup>
 import { ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import CityPriceGuide from '@/components/CityPriceGuide.vue';
 import DeveloperGuide from '@/components/DeveloperGuide.vue';
 import FileSection from '@/components/FileSection.vue';
 import ProjectContact from '@/components/ProjectContact.vue';
@@ -84,6 +85,7 @@ watch(() => props.id, load, { immediate: true });
         <div>
           <ProjectMap :project="complex" />
           <p class="help mt-2">{{ t('projects.placement') }}</p>
+          <CityPriceGuide :city="complex.cityKey ?? ''" class="mt-6" />
         </div>
         <div class="space-y-5">
           <ProjectContact :project="complex" />

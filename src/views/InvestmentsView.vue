@@ -1,6 +1,7 @@
 <script setup>
 import { computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import CityPriceGuide from '@/components/CityPriceGuide.vue';
 import DealCard from '@/components/DealCard.vue';
 import DealFilters from '@/components/DealFilters.vue';
 import PlannedCard from '@/components/PlannedCard.vue';
@@ -51,6 +52,7 @@ const thisYear = new Date().getFullYear();
 
     <RiskBanner />
     <DealFilters v-model="deals.filters" :price="deals.hasListings" @reset="deals.reset()" />
+    <CityPriceGuide :city="deals.filters.city" folded />
 
     <div v-if="deals.status === 'error'" role="alert" class="border border-ink p-8 text-center">
       <p>{{ t('list.error') }}</p>

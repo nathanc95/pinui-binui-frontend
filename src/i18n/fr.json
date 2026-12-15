@@ -476,5 +476,16 @@
       "city": "Interrogez le service de renouvellement urbain de la ville. Il suit chaque périmètre de son territoire et sait qui le porte.",
       "note": "Les promoteurs vendent les logements neufs en direct ou par des agents. Nous ne sommes pas agent immobilier agréé."
     }
+  },
+  "prices": {
+    "title": "Prix moyens à {city}",
+    "provisional": "chiffres provisoires",
+    "warning": "Ce sont des moyennes pour toute la ville de {city}, pas le prix d'un appartement dans un projet donné. Les prix varient beaucoup selon la rue, l'âge et l'état du logement.",
+    "rooms": "Pièces",
+    "average": "Prix de vente moyen",
+    "sales": "Ventes",
+    "all": "Tous les appartements",
+    "note": "Appartements réellement vendus, neufs et anciens, hors ventes subventionnées par l'État. En Israël, le salon compte comme une pièce. Un tiret signale trop peu de ventes pour une publication.",
+    "source": "Bureau central des statistiques, tableau 2.2"
   }
 }

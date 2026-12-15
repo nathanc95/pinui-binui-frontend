@@ -23,3 +23,7 @@ export const formatNumber = (n, locale, digits = 1) =>
 
 export const formatDate = (iso, locale) =>
   new Intl.DateTimeFormat(LOCALES[locale], { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso));
+
+/** Whole months, such as "April – June 2026". */
+export const formatPeriod = (from, to, locale) =>
+  new Intl.DateTimeFormat(LOCALES[locale], { month: 'long', year: 'numeric', timeZone: 'UTC' }).formatRange(new Date(from), new Date(to));

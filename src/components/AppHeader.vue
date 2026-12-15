@@ -47,7 +47,7 @@ const navLink = 'font-mono text-xs font-semibold uppercase tracking-[0.12em] hov
     </div>
 
     <div class="border-b-2 border-rule">
-      <div class="mx-auto flex max-w-7xl items-center gap-6 px-4 py-4 sm:px-8">
+      <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-4 sm:gap-6 sm:px-8">
         <RouterLink to="/" class="group mr-auto flex items-center gap-3">
           <img src="/favicon.svg?v=2" alt="" class="size-9" />
           <span class="leading-none">
@@ -55,12 +55,12 @@ const navLink = 'font-mono text-xs font-semibold uppercase tracking-[0.12em] hov
             <span class="kicker mt-1 block">{{ wordmark[1] }}</span>
           </span>
         </RouterLink>
-        <nav class="flex items-center gap-5">
+        <nav class="flex items-center gap-3 sm:gap-5">
           <RouterLink to="/projects" :class="navLink" class="hidden sm:inline">{{ t('app.nav.projects') }}</RouterLink>
           <RouterLink to="/investments" :class="navLink">{{ t('app.nav.deals') }}</RouterLink>
           <RouterLink v-if="auth.isAdmin" to="/admin" :class="navLink">{{ t('app.nav.admin') }}</RouterLink>
           <button v-if="auth.isSignedIn" type="button" :class="navLink" :title="auth.user.email" @click="signOut">{{ t('app.nav.signOut') }}</button>
-          <RouterLink v-else to="/login" class="btn btn-primary !py-2">{{ t('app.nav.signIn') }}</RouterLink>
+          <RouterLink v-else to="/login" class="btn btn-primary !py-2 max-sm:!px-3">{{ t('app.nav.signIn') }}</RouterLink>
         </nav>
       </div>
     </div>

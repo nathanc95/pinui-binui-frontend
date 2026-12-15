@@ -2,6 +2,7 @@
 import { computed, nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
+import CityPriceGuide from '@/components/CityPriceGuide.vue';
 import DeveloperGuide from '@/components/DeveloperGuide.vue';
 import ProjectContact from '@/components/ProjectContact.vue';
 import ProjectLinks from '@/components/ProjectLinks.vue';
@@ -153,6 +154,7 @@ const multiplier = (p) => (p.existingUnits && p.proposedUnits ? `×${formatNumbe
 
         <ProjectContact :project="selected" />
         <ProjectLinks :project="selected" />
+        <CityPriceGuide :city="selected.cityKey ?? ''" />
         <DeveloperGuide :project="selected" />
       </article>
     </div>

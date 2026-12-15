@@ -476,5 +476,16 @@
       "city": "Ask the urban renewal department of the city. It follows every complex on its territory and knows who is in charge.",
       "note": "Developers sell new apartments directly or through agents. We are not a licensed real estate broker."
     }
+  },
+  "prices": {
+    "title": "Average prices in {city}",
+    "provisional": "provisional figures",
+    "warning": "These are averages for all of {city}, not the price of an apartment in a given project. Prices vary a lot by street, age and condition.",
+    "rooms": "Rooms",
+    "average": "Average sale price",
+    "sales": "Sales",
+    "all": "All apartments",
+    "note": "Apartments actually sold, new and existing, without government-subsidised sales. In Israel the living room counts as a room. A dash means too few sales to publish.",
+    "source": "Central Bureau of Statistics, table 2.2"
   }
 }
