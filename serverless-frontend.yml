@@ -1,5 +1,5 @@
-# Private S3 bucket behind CloudFront. Creates only new resources and uses the default
-# *.cloudfront.net address; add an alias and ACM certificate when you choose a domain.
+# Same setup as gtiproperty-frontend: private S3 bucket, CloudFront, ACM certificate, Route 53 record.
+# `npm run build` first: deploying uploads dist/ and clears the CloudFront cache.
 service: pinui-binui-app
 frameworkVersion: ">=4.0.0"
 
@@ -8,11 +8,39 @@ provider:
   region: eu-west-1
   stage: ${opt:stage, "dev"}
 
+plugins:
+  - serverless-s3-sync
+  - serverless-cloudfront-invalidate
+
+custom:
+  domainName: pinuibinui.app
+  hostedZoneName: pinuibinui.app
+  # us-east-1, covers pinuibinui.app and *.pinuibinui.app
+  certificateArn: arn:aws:acm:us-east-1:615299769886:certificate/54f0d906-f8c4-458c-af9d-fee268fc4b79
+  siteBucket: pinuibinui.app
+
+  s3Sync:
+    - bucketName: ${self:custom.siteBucket}
+      localDir: dist
+      acl: private
+      deleteRemoved: true
+      params:
+        - "index.html":
+            CacheControl: "no-cache, no-store, must-revalidate"
+        - "assets/**":
+            CacheControl: "max-age=31536000, immutable"
+
+  cloudfrontInvalidate:
+    - distributionId: E37R7TPYWKKBAM
+      items:
+        - "/*"
+
 resources:
   Resources:
     SiteBucket:
       Type: AWS::S3::Bucket
       Properties:
+        BucketName: ${self:custom.siteBucket}
         PublicAccessBlockConfiguration:
           BlockPublicAcls: true
           BlockPublicPolicy: true
@@ -47,6 +75,12 @@ resources:
           Enabled: true
           Comment: pinui-binui-app-${sls:stage}
           DefaultRootObject: index.html
+          Aliases:
+            - ${self:custom.domainName}
+          ViewerCertificate:
+            AcmCertificateArn: ${self:custom.certificateArn}
+            SslSupportMethod: sni-only
+            MinimumProtocolVersion: TLSv1.2_2021
           Origins:
             - Id: site
               DomainName: !GetAtt SiteBucket.RegionalDomainName
@@ -61,7 +95,16 @@ resources:
           CustomErrorResponses: # client-side routes fall back to index.html
             - { ErrorCode: 403, ResponseCode: 200, ResponsePagePath: /index.html, ErrorCachingMinTTL: 0 }
             - { ErrorCode: 404, ResponseCode: 200, ResponsePagePath: /index.html, ErrorCachingMinTTL: 0 }
+    DNSRecord:
+      Type: AWS::Route53::RecordSet
+      Properties:
+        HostedZoneName: "${self:custom.hostedZoneName}."
+        Name: ${self:custom.domainName}.
+        Type: A
+        AliasTarget:
+          DNSName: !GetAtt Distribution.DomainName
+          HostedZoneId: Z2FDTNDATAQYW2 # every CloudFront distribution uses this zone
   Outputs:
     SiteBucketName: { Value: !Ref SiteBucket }
     DistributionId: { Value: !Ref Distribution }
-    SiteUrl: { Value: !Sub "https://${Distribution.DomainName}" }
+    SiteUrl: { Value: "https://${self:custom.domainName}" }
