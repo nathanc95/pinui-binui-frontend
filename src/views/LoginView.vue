@@ -42,7 +42,7 @@ async function run(action) {
 function enter() {
   const target = route.query.redirect;
   // Only ever follow paths inside this app.
-  return router.replace(typeof target === 'string' && /^\/(?![/\\])/.test(target) ? target : '/investments');
+  return router.replace(typeof target === 'string' && /^\/(?![/\\])/.test(target) ? target : '/');
 }
 
 const submit = () => run(async () => {

@@ -19,7 +19,7 @@ const SYMBOLS = { NIS: '₪', USD: '$', EUR: '€' };
 
 function signOut() {
   auth.signOut();
-  router.push('/investments');
+  router.push('/');
 }
 const toggle = (active) => ['min-w-8 px-2 py-1 transition-colors', active ? 'bg-mark text-ink' : 'text-paper/70 hover:text-paper'];
 const navLink = 'font-mono text-xs font-semibold uppercase tracking-[0.12em] hover:bg-mark';
@@ -48,7 +48,7 @@ const navLink = 'font-mono text-xs font-semibold uppercase tracking-[0.12em] hov
 
     <div class="border-b-2 border-rule">
       <div class="mx-auto flex max-w-7xl items-center gap-6 px-4 py-4 sm:px-8">
-        <RouterLink to="/investments" class="group mr-auto flex items-center gap-3">
+        <RouterLink to="/" class="group mr-auto flex items-center gap-3">
           <img src="/favicon.svg?v=2" alt="" class="size-9" />
           <span class="leading-none">
             <span class="display block text-[1.7rem] group-hover:bg-mark">{{ wordmark[0] }}</span>
@@ -56,8 +56,8 @@ const navLink = 'font-mono text-xs font-semibold uppercase tracking-[0.12em] hov
           </span>
         </RouterLink>
         <nav class="flex items-center gap-5">
-          <RouterLink to="/investments" :class="navLink" class="hidden sm:inline">{{ t('app.nav.deals') }}</RouterLink>
-          <RouterLink to="/projects" :class="navLink">{{ t('app.nav.projects') }}</RouterLink>
+          <RouterLink to="/projects" :class="navLink" class="hidden sm:inline">{{ t('app.nav.projects') }}</RouterLink>
+          <RouterLink to="/investments" :class="navLink">{{ t('app.nav.deals') }}</RouterLink>
           <RouterLink v-if="auth.isAdmin" to="/admin" :class="navLink">{{ t('app.nav.admin') }}</RouterLink>
           <button v-if="auth.isSignedIn" type="button" :class="navLink" :title="auth.user.email" @click="signOut">{{ t('app.nav.signOut') }}</button>
           <RouterLink v-else to="/login" class="btn btn-primary !py-2">{{ t('app.nav.signIn') }}</RouterLink>
