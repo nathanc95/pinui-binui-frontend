@@ -19,7 +19,27 @@ export const tokenStorage = {
 let onSessionExpired = () => {};
 export const setSessionExpiredHandler = (fn) => { onSessionExpired = fn; };
 
-async function call(method, path, { body, query } = {}) {
+let running = 0;
+let lastAnswer = 0;
+/** Resolves once no request has been running for a moment, or after `limit` ms. */
+export async function settled(limit = 5000, quiet = 60) {
+  const start = Date.now();
+  while (Date.now() - start < limit && (running || Date.now() - Math.max(start, lastAnswer) < quiet)) {
+    await new Promise((resolve) => { setTimeout(resolve, 20); });
+  }
+}
+
+async function call(...args) {
+  running += 1;
+  try {
+    return await request(...args);
+  } finally {
+    running -= 1;
+    lastAnswer = Date.now();
+  }
+}
+
+async function request(method, path, { body, query } = {}) {
   const params = new URLSearchParams(Object.entries(query ?? {}).filter(([, v]) => v !== '' && v != null));
   const token = tokenStorage.get();
   let res;

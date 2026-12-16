@@ -10,9 +10,9 @@ settings.load().catch(() => {}); // each view offers its own retry
 </script>
 
 <template>
-  <div class="flex min-h-screen flex-col">
+  <div>
     <AppHeader />
-    <main class="mx-auto w-full max-w-7xl flex-1 px-4 pb-16 pt-6 sm:px-8">
+    <main class="mx-auto w-full min-h-screen max-w-7xl px-4 pb-16 pt-6 sm:px-8">
       <RouterView />
     </main>
     <footer class="console">
