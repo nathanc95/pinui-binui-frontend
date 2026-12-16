@@ -10,7 +10,8 @@
       "projects": "Projets réels",
       "costs": "Frais",
       "cities": "Villes",
-      "budget": "Budget"
+      "budget": "Budget",
+      "blog": "Guides"
     },
     "language": "Langue",
     "currency": "Devise de saisie",
@@ -545,7 +546,8 @@
     "complex": "{name}, {city} : projet de renouvellement urbain",
     "login": "Connexion",
     "alerts": "Vos alertes",
-    "budget": "Que puis-je acheter en Israël avec mon budget ?"
+    "budget": "Que puis-je acheter en Israël avec mon budget ?",
+    "blog": "Guides : Pinui-Binui et achat immobilier en Israël"
   },
   "cities": {
     "title": "Projets par ville",
@@ -592,5 +594,18 @@
     "sent": "Résultat envoyé. Vérifiez votre boîte de réception, et les indésirables s'il n'y est pas.",
     "tax": "Taxe d'acquisition (Mas Rechisha)",
     "fees": "Frais juridiques, TVA comprise"
+  },
+  "blog": {
+    "title": "Guides",
+    "lede": "Le Pinui-Binui, les prix par ville, les taxes et le vrai coût d'un achat en Israël depuis l'étranger, expliqués avec les données officielles.",
+    "all": "Tous les guides",
+    "updated": "Mis à jour le {date}",
+    "automatic": "Article rédigé automatiquement par IA à partir de données officielles et contrôlé automatiquement avant publication.",
+    "assisted": "Article rédigé avec l'aide de l'IA à partir des sources ci-dessous.",
+    "next": "Pour aller plus loin",
+    "city": "Tous les projets et les prix de cette ville",
+    "projects": "Les projets prévus et leur note",
+    "sources": "Sources",
+    "related": "À lire ensuite"
   }
 }

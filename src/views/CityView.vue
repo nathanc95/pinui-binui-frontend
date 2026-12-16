@@ -48,6 +48,7 @@ const groups = computed(() => [
       <header>
         <h1 class="display max-w-4xl break-words text-[2.6rem] sm:text-7xl">{{ t('titles.city', { city: name }) }}</h1>
         <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">{{ t('cities.count', { count: data.items.length, city: name }, data.items.length) }}</p>
+        <p v-if="data.article" class="mt-3"><RouterLink :to="{ name: 'article', params: { id: data.article.slug } }" class="link">{{ data.article[locale] }} →</RouterLink></p>
       </header>
       <div class="grid gap-6 lg:grid-cols-2 lg:items-start">
         <FollowBox :city="id" />

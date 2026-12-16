@@ -10,7 +10,8 @@
       "projects": "Real projects",
       "costs": "Costs",
       "cities": "Cities",
-      "budget": "Budget"
+      "budget": "Budget",
+      "blog": "Guides"
     },
     "language": "Language",
     "currency": "The currency you type in",
@@ -545,7 +546,8 @@
     "complex": "{name}, {city}: urban renewal project",
     "login": "Sign in",
     "alerts": "Your alerts",
-    "budget": "What can I buy in Israel with my budget?"
+    "budget": "What can I buy in Israel with my budget?",
+    "blog": "Guides: Pinui-Binui and buying property in Israel"
   },
   "cities": {
     "title": "Projects by city",
@@ -592,5 +594,18 @@
     "sent": "Result sent. Check your inbox, and the spam folder if it is not there.",
     "tax": "Purchase tax (Mas Rechisha)",
     "fees": "Legal fees, VAT included"
+  },
+  "blog": {
+    "title": "Guides",
+    "lede": "Pinui-Binui, city prices, taxes and the real cost of buying in Israel from abroad, explained with official data.",
+    "all": "All guides",
+    "updated": "Updated on {date}",
+    "automatic": "Written automatically with AI from official data and checked automatically before publication.",
+    "assisted": "Written with the help of AI from the sources below.",
+    "next": "Go further",
+    "city": "All projects and prices in this city",
+    "projects": "Planned projects with their score",
+    "sources": "Sources",
+    "related": "Read next"
   }
 }
