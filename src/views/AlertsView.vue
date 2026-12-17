@@ -52,6 +52,7 @@ const stop = (key) => run(() => investmentApi.stopAlert(code.value, key));
             <RouterLink v-if="f.project" :to="{ name: 'complex', params: { id: f.project.complexId } }" class="font-semibold hover:underline">
               <ProjectName :project="f.project" />
             </RouterLink>
+            <RouterLink v-else-if="f.search" :to="`/search?${f.search}`" class="font-semibold hover:underline">{{ t('alerts.apartments', { criteria: f.words[locale] }) }}</RouterLink>
             <RouterLink v-else :to="{ name: 'city', params: { id: f.city } }" class="font-semibold hover:underline">{{ t('alerts.allOf', { city: f.cityName[locale] }) }}</RouterLink>
             <p v-if="f.project" class="kicker mt-0.5">{{ f.project.cityName[locale] }}</p>
           </div>

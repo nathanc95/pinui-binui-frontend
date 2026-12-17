@@ -11,7 +11,8 @@
       "costs": "Frais",
       "cities": "Villes",
       "budget": "Budget",
-      "blog": "Guides"
+      "blog": "Guides",
+      "search": "Recherche"
     },
     "language": "Langue",
     "currency": "Devise de saisie",
@@ -408,7 +409,8 @@
       "membership_access": "Accès membre",
       "project_info": "Informations sur un projet réel",
       "cost_estimate": "Estimation des frais",
-      "budget_search": "Recherche par budget"
+      "budget_search": "Recherche par budget",
+      "apartment_search": "Aide pour trouver un appartement"
     }
   },
   "errors": {
@@ -535,7 +537,8 @@
     "stop": "Arrêter",
     "stopAll": "Arrêter toutes les alertes et supprimer mon adresse",
     "none": "Vous n'avez plus d'alerte, et votre adresse est supprimée de la liste d'alertes.",
-    "expired": "Ce lien n'est plus valable. Suivez de nouveau un projet pour en recevoir un."
+    "expired": "Ce lien n'est plus valable. Enregistrez votre recherche ou suivez à nouveau un projet pour en recevoir un nouveau.",
+    "apartments": "Appartements à vendre : {criteria}"
   },
   "titles": {
     "projects": "Projets de renouvellement urbain en chantier en Israël",
@@ -547,7 +550,8 @@
     "login": "Connexion",
     "alerts": "Vos alertes",
     "budget": "Que puis-je acheter en Israël avec mon budget ?",
-    "blog": "Guides : Pinui-Binui et achat immobilier en Israël"
+    "blog": "Guides : Pinui-Binui et achat immobilier en Israël",
+    "search": "Appartements à vendre en Israël selon tous vos critères"
   },
   "cities": {
     "title": "Projets par ville",
@@ -594,6 +598,110 @@
     "sent": "Résultat envoyé. Vérifiez votre boîte de réception, et les indésirables s'il n'y est pas.",
     "tax": "Taxe d'acquisition (Mas Rechisha)",
     "fees": "Frais juridiques, TVA comprise"
+  },
+  "search": {
+    "kicker": "Appartements à vendre en Israël",
+    "title": "Trouvez celui qui coche toutes les cases",
+    "link": "Chercher un appartement à vendre",
+    "lede": "Ajoutez vos critères. Vous ne voyez que les appartements qui les respectent tous, et un clic relance la même recherche sur les plus grands sites immobiliers d'Israël.",
+    "yours": "Vos critères",
+    "clear": "Tout effacer",
+    "where": "Où",
+    "addCity": "Tapez une ville",
+    "anotherCity": "Ajouter une autre ville",
+    "mustHave": "Indispensable",
+    "add": "Ajouter un critère",
+    "remove": "Retirer {name}",
+    "min": "De",
+    "max": "Jusqu'à",
+    "reversed": "Le minimum dépasse le maximum.",
+    "safeRoomHelp": "La pièce sécurisée (mamad) est une pièce renforcée qui sert d'abri.",
+    "floorHelp": "0 correspond au rez-de-chaussée.",
+    "criteria": {
+      "city": "Ville",
+      "price": "Prix",
+      "rooms": "Pièces",
+      "sqm": "Surface (m²)",
+      "floor": "Étage",
+      "type": "Type de bien"
+    },
+    "features": {
+      "safe_room": "Pièce sécurisée",
+      "elevator": "Ascenseur",
+      "parking": "Parking",
+      "balcony": "Balcon",
+      "storage": "Cave",
+      "renovated": "Rénové"
+    },
+    "types": {
+      "apartment": "Appartement",
+      "garden": "Rez-de-jardin",
+      "penthouse": "Penthouse",
+      "duplex": "Duplex",
+      "house": "Maison"
+    },
+    "sources": {
+      "anglo_saxon": "Anglo-Saxon"
+    },
+    "pair": "{name} : {range}",
+    "upTo": "jusqu'à {max}",
+    "from": "à partir de {min}",
+    "rooms": "Pièces",
+    "size": "Surface",
+    "floor": "Étage",
+    "floorOf": "{floor}/{floors}",
+    "found": "Aucun appartement ne respecte tout | 1 appartement respecte tout | {count} appartements respectent tout",
+    "all": "Aucun appartement pour l'instant | 1 appartement à vendre | {count} appartements à vendre",
+    "show": "Aucun résultat : voir quoi changer | Voir 1 appartement | Voir {count} appartements",
+    "strict": "Un appartement est écarté si son annonce ne mentionne pas l'un de vos critères.",
+    "start": "Ajoutez vos critères pour ne garder que les appartements qui les respectent tous.",
+    "relax": "Un seul changement vous en montrerait plus :",
+    "without": "Sans « {criterion} »",
+    "sort": "Trier par",
+    "sorts": {
+      "newest": "Plus récents",
+      "price": "Prix le plus bas",
+      "price_per_sqm": "Prix au m² le plus bas"
+    },
+    "elsewhere": "Même recherche, plus de sites",
+    "elsewhereHelp": "Ces sites s'ouvrent avec vos critères déjà remplis. Yad2 et Madlan sont en hébreu : votre navigateur peut les traduire.",
+    "needsCity": "Choisissez une ville pour chercher ici.",
+    "setThere": "À régler sur le site : {criteria}.",
+    "opens": "ouvre l'annonce sur le site de l'agence",
+    "checked": "{source}, vérifié le {date}",
+    "costs": "Coût avec taxes",
+    "more": "Voir plus d'appartements",
+    "cityProjects": "Projets Pinui-Binui à {city}",
+    "note": "Ces annonces appartiennent aux agences qui les publient. Nous montrons les faits principaux avec un lien vers l'original, et nous n'avons pas vérifié les biens. Confirmez le prix et les détails auprès de l'agence : un appartement peut déjà être vendu.",
+    "next": {
+      "title": "Pas encore trouvé ?",
+      "alert": {
+        "tab": "M'avertir par email",
+        "text": "Nous vérifions les annonces chaque jour. Vous recevez un email quand un nouvel appartement respecte tous vos critères, ou quand le prix de l'un d'eux baisse.",
+        "consent": "Gratuit, un email par jour au maximum, et vous pouvez arrêter à tout moment. Les alertes portent sur les annonces de cette page, pas sur Yad2, Madlan ou OnMap. Notre équipe voit ce que vous suivez.",
+        "button": "Créer mon alerte",
+        "sent": "Regardez votre boîte mail. Si c'est votre première alerte, confirmez votre adresse avec le lien envoyé.",
+        "saved": "Votre alerte est enregistrée, mais l'email n'a pas pu partir. Si vous n'avez jamais confirmé votre adresse, réessayez demain."
+      },
+      "help": {
+        "tab": "Demander à notre équipe",
+        "text": "Une personne de notre équipe lit vos critères et vous répond par email. Dites-lui ce qu'un formulaire ne dit pas : un quartier, une école, une date limite.",
+        "message": "Ce qui compte le plus pour vous (facultatif)",
+        "example": "Par exemple : la mer à pied, pour mes parents, une rue calme",
+        "when": "Quand voulez-vous acheter ?",
+        "notSure": "Je ne sais pas encore",
+        "timelines": {
+          "now": "Dès que possible",
+          "six_months": "Dans les 6 mois",
+          "later": "Plus tard, je me renseigne"
+        },
+        "consent": "Cette demande ne vous engage à rien. Notre équipe utilise vos coordonnées uniquement pour y répondre.",
+        "button": "Envoyer à l'équipe",
+        "sent": "Votre demande est arrivée à notre équipe. Elle vous répondra par email."
+      },
+      "alsoHelp": "Voulez-vous aussi que quelqu'un cherche avec vous ?",
+      "alsoAlert": "Recevoir aussi un email quand un nouveau correspond"
+    }
   },
   "blog": {
     "title": "Guides",

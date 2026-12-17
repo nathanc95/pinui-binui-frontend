@@ -47,7 +47,8 @@ const navLink = 'font-mono text-xs font-semibold uppercase tracking-[0.12em] hov
         </RouterLink>
         <nav class="flex items-center gap-3 sm:gap-5">
           <RouterLink to="/projects" :class="navLink" class="hidden sm:inline">{{ t('app.nav.projects') }}</RouterLink>
-          <RouterLink to="/investments" :class="navLink">{{ t('app.nav.deals') }}</RouterLink>
+          <RouterLink to="/search" :class="navLink">{{ t('app.nav.search') }}</RouterLink>
+          <RouterLink to="/investments" :class="navLink" class="hidden sm:inline">{{ t('app.nav.deals') }}</RouterLink>
           <RouterLink to="/cities" :class="navLink" class="hidden lg:inline">{{ t('app.nav.cities') }}</RouterLink>
           <RouterLink to="/budget" :class="navLink" class="hidden md:inline">{{ t('app.nav.budget') }}</RouterLink>
           <RouterLink to="/costs" :class="navLink" class="hidden sm:inline">{{ t('app.nav.costs') }}</RouterLink>

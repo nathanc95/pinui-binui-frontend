@@ -11,7 +11,8 @@
       "costs": "Costs",
       "cities": "Cities",
       "budget": "Budget",
-      "blog": "Guides"
+      "blog": "Guides",
+      "search": "Search"
     },
     "language": "Language",
     "currency": "The currency you type in",
@@ -408,7 +409,8 @@
       "membership_access": "Membership access",
       "project_info": "Information about a real project",
       "cost_estimate": "Cost estimate",
-      "budget_search": "Budget search"
+      "budget_search": "Budget search",
+      "apartment_search": "Help to find an apartment"
     }
   },
   "errors": {
@@ -535,7 +537,8 @@
     "stop": "Stop",
     "stopAll": "Stop all alerts and delete my address",
     "none": "You have no more alerts, and we have deleted your address from the alert list.",
-    "expired": "This link is no longer valid. Follow a project again to get a new one."
+    "expired": "This link is no longer valid. Save your search or follow a project again to get a new one.",
+    "apartments": "Apartments for sale: {criteria}"
   },
   "titles": {
     "projects": "Urban renewal projects being built in Israel",
@@ -547,7 +550,8 @@
     "login": "Sign in",
     "alerts": "Your alerts",
     "budget": "What can I buy in Israel with my budget?",
-    "blog": "Guides: Pinui-Binui and buying property in Israel"
+    "blog": "Guides: Pinui-Binui and buying property in Israel",
+    "search": "Apartments for sale in Israel that match all your criteria"
   },
   "cities": {
     "title": "Projects by city",
@@ -594,6 +598,110 @@
     "sent": "Result sent. Check your inbox, and the spam folder if it is not there.",
     "tax": "Purchase tax (Mas Rechisha)",
     "fees": "Legal fees, VAT included"
+  },
+  "search": {
+    "kicker": "Apartments for sale in Israel",
+    "title": "Find the one that ticks every box",
+    "link": "Search apartments for sale",
+    "lede": "Add what you need. You only see apartments that match every point, and one click runs the same search on Israel's biggest property sites.",
+    "yours": "Your criteria",
+    "clear": "Clear all",
+    "where": "Where",
+    "addCity": "Type a city",
+    "anotherCity": "Add another city",
+    "mustHave": "Must have",
+    "add": "Add a criterion",
+    "remove": "Remove {name}",
+    "min": "From",
+    "max": "Up to",
+    "reversed": "\"From\" is higher than \"up to\".",
+    "safeRoomHelp": "A safe room (mamad) is a reinforced room that serves as a shelter.",
+    "floorHelp": "0 is the ground floor.",
+    "criteria": {
+      "city": "City",
+      "price": "Price",
+      "rooms": "Rooms",
+      "sqm": "Size (m²)",
+      "floor": "Floor",
+      "type": "Property type"
+    },
+    "features": {
+      "safe_room": "Safe room",
+      "elevator": "Elevator",
+      "parking": "Parking",
+      "balcony": "Balcony",
+      "storage": "Storage room",
+      "renovated": "Renovated"
+    },
+    "types": {
+      "apartment": "Apartment",
+      "garden": "Garden apartment",
+      "penthouse": "Penthouse",
+      "duplex": "Duplex",
+      "house": "House"
+    },
+    "sources": {
+      "anglo_saxon": "Anglo-Saxon"
+    },
+    "pair": "{name}: {range}",
+    "upTo": "up to {max}",
+    "from": "from {min}",
+    "rooms": "Rooms",
+    "size": "Size",
+    "floor": "Floor",
+    "floorOf": "{floor} of {floors}",
+    "found": "No apartment matches everything | 1 apartment matches everything | {count} apartments match everything",
+    "all": "No apartment for now | 1 apartment for sale | {count} apartments for sale",
+    "show": "No match: see what to change | See 1 apartment | See {count} apartments",
+    "strict": "An apartment is left out if its listing does not mention one of your criteria.",
+    "start": "Add your criteria to keep only the apartments that match them all.",
+    "relax": "One change would show you more:",
+    "without": "Without \"{criterion}\"",
+    "sort": "Sort by",
+    "sorts": {
+      "newest": "Most recent",
+      "price": "Lowest price",
+      "price_per_sqm": "Lowest price per m²"
+    },
+    "elsewhere": "Same search, more sites",
+    "elsewhereHelp": "These sites open with your criteria already filled in. Yad2 and Madlan are in Hebrew: your browser can translate them.",
+    "needsCity": "Choose a city to search here.",
+    "setThere": "To set on the site: {criteria}.",
+    "opens": "opens the listing on the agency's site",
+    "checked": "{source}, checked on {date}",
+    "costs": "Cost with taxes",
+    "more": "Show more apartments",
+    "cityProjects": "Pinui-Binui projects in {city}",
+    "note": "These listings belong to the agencies that publish them. We show the main facts and link to the original, and we have not checked the apartments. Confirm the price and the details with the agency: an apartment may already be sold.",
+    "next": {
+      "title": "Not there yet?",
+      "alert": {
+        "tab": "Email me new matches",
+        "text": "We check the listings every day. You get an email when a new apartment matches all your criteria, or when the price of a matching one goes down.",
+        "consent": "Free, at most one email a day, and you can stop at any time. Alerts cover the listings on this page, not Yad2, Madlan or OnMap. Our team can see what you follow.",
+        "button": "Create my alert",
+        "sent": "Check your inbox. If this is your first alert, confirm your address with the link we sent.",
+        "saved": "Your alert is saved, but the email could not be sent. If you have never confirmed your address, please try again tomorrow."
+      },
+      "help": {
+        "tab": "Ask our team to help",
+        "text": "A person on our team reads your criteria and answers you by email. Tell them what a form cannot: a neighbourhood, a school, a deadline.",
+        "message": "What matters most to you (optional)",
+        "example": "For example: walking distance to the sea, for my parents, quiet street",
+        "when": "When do you want to buy?",
+        "notSure": "I do not know yet",
+        "timelines": {
+          "now": "As soon as possible",
+          "six_months": "Within 6 months",
+          "later": "Later, I am looking around"
+        },
+        "consent": "Asking commits you to nothing. Our team uses your details only to answer this request.",
+        "button": "Send to the team",
+        "sent": "Your request is with our team. They will answer you by email."
+      },
+      "alsoHelp": "Want someone to look with you too?",
+      "alsoAlert": "Also get an email when a new one matches"
+    }
   },
   "blog": {
     "title": "Guides",

@@ -13,7 +13,8 @@ if (address !== location.pathname) history.replaceState(null, '', address + loca
 
 export const router = createRouter({
   history: createWebHistory(locale.value === 'fr' ? '/fr/' : '/'),
-  scrollBehavior: (_to, _from, saved) => saved ?? { top: 0 },
+  // In the search, each criterion changes the address: the visitor must not be moved away from the form.
+  scrollBehavior: (to, from, saved) => saved ?? (to.name === 'search' && from.name === 'search' ? false : { top: 0 }),
   routes: [
     { path: '/', redirect: '/projects' },
     { path: '/investments', name: 'investments', component: () => import('@/views/InvestmentsView.vue') },
@@ -24,6 +25,7 @@ export const router = createRouter({
     { path: '/cities/:id', name: 'city', component: () => import('@/views/CityView.vue'), props: true },
     { path: '/blog', name: 'blog', component: () => import('@/views/BlogView.vue') },
     { path: '/blog/:id', name: 'article', component: () => import('@/views/ArticleView.vue'), props: true },
+    { path: '/search', name: 'search', component: () => import('@/views/SearchView.vue') },
     { path: '/budget', name: 'budget', component: () => import('@/views/BudgetView.vue') },
     { path: '/costs', name: 'costs', component: () => import('@/views/CostsView.vue') },
     { path: '/alerts', name: 'alerts', component: () => import('@/views/AlertsView.vue') },
@@ -46,7 +48,7 @@ router.beforeEach(async (to) => {
   return true;
 });
 
-const COUNTED = ['projects', 'investments', 'deal', 'complex', 'cities', 'city', 'costs', 'budget', 'blog', 'article', 'alerts', 'login'];
+const COUNTED = ['projects', 'investments', 'deal', 'complex', 'cities', 'city', 'costs', 'budget', 'search', 'blog', 'article', 'alerts', 'login'];
 let titled = document.documentElement.dataset.rendered === locale.value; // the server already named the first page
 router.afterEach((to, from, failure) => {
   // A filter change stays on the same page.
