@@ -56,7 +56,7 @@
 @layer components {
   /* Display type: condensed capitals, like site signage and plan title blocks */
   .display { font-stretch: 68%; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; line-height: 0.92; }
-  .kicker { @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted; }
+  .kicker { @apply font-mono text-xs font-medium uppercase tracking-[0.14em] text-muted; }
   .num { @apply font-mono tabular-nums; letter-spacing: -0.02em; }
 
   /* A section opens with a heavy rule, a file number and a title */
@@ -69,7 +69,7 @@
   }
   .btn-primary { @apply bg-ink text-paper hover:bg-mark hover:text-ink disabled:hover:bg-ink disabled:hover:text-paper; }
 
-  .field { @apply block font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted; }
+  .field { @apply block font-mono text-xs font-medium uppercase tracking-[0.12em] text-muted; }
   .input {
     @apply mt-1.5 block w-full border border-ink/50 bg-sheet px-3 py-2 font-sans text-base font-normal normal-case tracking-normal text-ink sm:text-sm;
   }

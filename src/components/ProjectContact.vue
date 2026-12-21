@@ -35,7 +35,7 @@ async function send() {
 
 <template>
   <section class="border-2 border-ink bg-mark-soft p-5" :aria-label="t('projects.contact.title')">
-    <h3 class="display text-2xl">{{ t('projects.contact.title') }}</h3>
+    <h2 class="display text-2xl">{{ t('projects.contact.title') }}</h2>
     <p class="mt-2 text-sm leading-relaxed">{{ t('projects.contact.text') }}</p>
 
     <p v-if="sent" role="status" class="notice-ok mt-4 bg-sheet">{{ t('projects.contact.sent') }}</p>

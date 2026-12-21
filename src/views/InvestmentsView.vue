@@ -48,7 +48,7 @@ const thisYear = new Date().getFullYear();
         <div v-if="deals.planned.total" class="mt-3 flex h-7" aria-hidden="true">
           <span
             v-for="[tier, n] in byTier.filter(([, n]) => n)" :key="tier" :class="BG[tier]"
-            class="flex items-center justify-center font-mono text-[11px] font-semibold text-white" :style="{ flexGrow: n }"
+            class="flex items-center justify-center font-mono text-xs font-semibold text-white" :style="{ flexGrow: n }"
           >{{ tier }}·{{ n }}</span>
         </div>
       </div>

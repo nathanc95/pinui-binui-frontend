@@ -31,6 +31,8 @@ custom:
             CacheControl: "no-cache, no-store, must-revalidate"
         - "assets/**":
             CacheControl: "max-age=31536000, immutable"
+        - "favicon.svg": # the pages ask for favicon.svg?v=N: change N to replace it
+            CacheControl: "max-age=31536000, immutable"
 
   cloudfrontInvalidate:
     - distributionId: E37R7TPYWKKBAM
@@ -75,6 +77,7 @@ resources:
       Properties:
         DistributionConfig:
           Enabled: true
+          HttpVersion: http2and3 # CloudFormation's default is HTTP/1.1: one file at a time per connection
           Comment: pinui-binui-app-${sls:stage}
           Aliases:
             - ${self:custom.domainName}

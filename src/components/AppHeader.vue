@@ -25,7 +25,7 @@ const navLink = 'font-mono text-xs font-semibold uppercase tracking-[0.12em] hov
 <template>
   <header>
     <div class="console">
-      <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] sm:px-8">
+      <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.12em] sm:px-8">
         <p class="mr-auto hidden truncate text-paper/60 sm:block">{{ t('app.tagline') }}</p>
         <div role="group" :aria-label="t('app.language')" class="flex">
           <button

@@ -14,11 +14,11 @@ const FG = { A: 'text-tier-a', B: 'text-tier-b', C: 'text-tier-c', D: 'text-tier
     :class="FG[tier]"
   >
     <span class="display text-5xl">{{ tier }}</span>
-    <span class="font-mono text-[11px] font-semibold uppercase leading-tight tracking-[0.12em]">
+    <span class="font-mono text-xs font-semibold uppercase leading-tight tracking-[0.12em]">
       {{ t('tiers.label', { tier }) }}<br />{{ t(`tiers.${tier}`) }}
     </span>
   </span>
-  <span v-else class="inline-flex items-stretch font-mono text-[11px] font-semibold uppercase tracking-[0.1em]" :title="t(`tiers.${tier}`)">
+  <span v-else class="inline-flex items-stretch font-mono text-xs font-semibold uppercase tracking-[0.1em]" :title="t(`tiers.${tier}`)">
     <span class="flex size-6 items-center justify-center text-sm text-white" :class="BG[tier]" :aria-label="t('tiers.label', { tier })">{{ tier }}</span>
     <span v-if="!compact" class="flex items-center border border-l-0 border-current px-2" :class="FG[tier]">{{ t(`tiers.${tier}`) }}</span>
   </span>

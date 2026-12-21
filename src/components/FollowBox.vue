@@ -42,7 +42,7 @@ async function send() {
 
 <template>
   <section class="border border-ink bg-sheet p-5" :aria-label="t('follow.title')">
-    <h3 class="display text-2xl">{{ project ? t('follow.title') : t('follow.cityTitle', { city: cityName }) }}</h3>
+    <h2 class="display text-2xl">{{ project ? t('follow.title') : t('follow.cityTitle', { city: cityName }) }}</h2>
     <p class="mt-2 text-sm leading-relaxed">{{ t('follow.text') }}</p>
     <div v-if="result" role="status" class="notice-ok mt-4 space-y-2">
       <p>{{ result === 'sent' ? t('follow.sent') : t('follow.saved') }}</p>

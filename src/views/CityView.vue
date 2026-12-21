@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import CityPriceGuide from '@/components/CityPriceGuide.vue';
 import FollowBox from '@/components/FollowBox.vue';
@@ -14,15 +14,33 @@ const { t, locale } = useI18n();
 const data = ref(null);
 const error = ref(null);
 
+// A big city has hundreds of projects: drawing them all at once froze phones for seconds. The first ones come
+// with the page, the others a few at a time while the browser is idle, so every link is still there in the end.
+const FIRST = 12;
+const STEP = 8;
+const shown = ref(FIRST);
+let timer = 0;
+const idle = 'requestIdleCallback' in window;
+const later = (fn) => (idle ? window.requestIdleCallback(fn, { timeout: 300 }) : setTimeout(fn, 16));
+const stop = (id) => (idle ? window.cancelIdleCallback(id) : clearTimeout(id));
+function showMore() {
+  shown.value += STEP;
+  timer = shown.value < (data.value?.items.length ?? 0) ? later(showMore) : 0;
+}
+onBeforeUnmount(() => stop(timer));
+
 async function load() {
   const { id } = props;
   error.value = null;
   data.value = null;
+  stop(timer);
+  shown.value = FIRST;
   try {
     const found = await investmentApi.city(id);
     if (id !== props.id) return;
     data.value = found;
     setTitle(t('titles.city', { city: found.city[locale.value] }));
+    if (found.items.length > FIRST) timer = later(showMore);
   } catch (err) {
     error.value = err;
   }
@@ -34,6 +52,15 @@ const groups = computed(() => [
   ['planned', data.value.items.filter((c) => !c.stage)],
   ['built', data.value.items.filter((c) => c.stage)],
 ].filter(([, items]) => items.length));
+// The same groups, cut to the projects drawn so far. Headings keep the full count.
+const drawn = computed(() => {
+  let left = shown.value;
+  return groups.value.map(([key, items]) => {
+    const part = items.slice(0, Math.max(0, left));
+    left -= part.length;
+    return [key, items, part];
+  }).filter(([, , part]) => part.length);
+});
 </script>
 
 <template>
@@ -54,7 +81,7 @@ const groups = computed(() => [
         <FollowBox :city="id" />
         <CityPriceGuide :city="id" />
       </div>
-      <section v-for="[key, items] in groups" :key="key" :aria-label="t(`cities.${key}`)">
+      <section v-for="[key, items, part] in drawn" :key="key" :aria-label="t(`cities.${key}`)">
         <h2 class="display mb-4 text-3xl">{{ t(`cities.${key}`) }} <span class="num text-muted">{{ items.length }}</span></h2>
         <div class="planned-row kicker hidden border-b-2 border-rule pb-2 lg:grid" aria-hidden="true">
           <span class="text-center">{{ t('filters.tierShort') }}</span>
@@ -63,7 +90,7 @@ const groups = computed(() => [
           <span class="px-4">{{ t('list.columns.score') }}</span>
           <span class="px-4">{{ t('deal.timeToKeys') }}</span>
         </div>
-        <PlannedCard v-for="complex in items" :key="complex.complexId" :complex="complex" />
+        <PlannedCard v-for="complex in part" :key="complex.complexId" :complex="complex" />
       </section>
       <RiskBanner />
     </template>

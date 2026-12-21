@@ -53,6 +53,9 @@ const n = (value) => (value ? formatNumber(value, locale.value) : '–');
 </template>
 
 <style>
+/* Long lists: the browser lays out a card only when it comes near the screen. */
+article.planned-row { content-visibility: auto; contain-intrinsic-size: auto 8.5rem; }
+@media (max-width: 63.99rem) { article.planned-row { contain-intrinsic-size: auto 13rem; } }
 @media (min-width: 64rem) {
   .planned-row { grid-template-columns: 3rem minmax(14rem, 1.6fr) 14rem 9rem minmax(13rem, 1.2fr); }
 }
