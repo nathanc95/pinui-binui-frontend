@@ -5,6 +5,7 @@ import CityPriceGuide from '@/components/CityPriceGuide.vue';
 import DeveloperGuide from '@/components/DeveloperGuide.vue';
 import FileSection from '@/components/FileSection.vue';
 import FollowBox from '@/components/FollowBox.vue';
+import PlannedCard from '@/components/PlannedCard.vue';
 import ProjectContact from '@/components/ProjectContact.vue';
 import ProjectName from '@/components/ProjectName.vue';
 import ProjectLinks from '@/components/ProjectLinks.vue';
@@ -86,6 +87,16 @@ watch(() => props.id, load, { immediate: true });
         </dl>
       </header>
 
+      <FileSection v-if="complex.story" n="→" :title="t('projects.about')">
+        <div class="max-w-3xl space-y-4 text-base leading-relaxed">
+          <p v-for="(text, i) in complex.story[locale].paragraphs" :key="i">{{ text }}</p>
+          <template v-if="complex.story[locale].history.length">
+            <p class="font-semibold">{{ complex.story[locale].history[0] }}</p>
+            <ul class="list-disc space-y-1 pl-5"><li v-for="line in complex.story[locale].history.slice(1)" :key="line">{{ line }}</li></ul>
+          </template>
+        </div>
+      </FileSection>
+
       <div class="grid gap-8 lg:grid-cols-2 lg:items-start">
         <div>
           <ProjectMap :project="complex" />
@@ -110,6 +121,21 @@ watch(() => props.id, load, { immediate: true });
       <FileSection n="→" :title="t('deal.sections.score')" :intro="t('breakdown.intro')">
         <ScoreBreakdown :breakdown="complex.breakdown" :total="complex.totalScore" bare class="max-w-3xl" />
       </FileSection>
+      <section v-if="complex.similar?.length" :aria-label="t('projects.similar', { city: complex.cityName[locale] })">
+        <h2 class="display text-3xl">{{ t('projects.similar', { city: complex.cityName[locale] }) }}</h2>
+        <p class="help mb-4 mt-2">{{ t('projects.similarIntro') }}</p>
+        <div class="planned-row kicker hidden border-b-2 border-rule pb-2 lg:grid" aria-hidden="true">
+          <span class="text-center">{{ t('filters.tierShort') }}</span>
+          <span class="px-4">{{ t('list.columns.complex') }}</span>
+          <span class="px-4">{{ t('projects.facts.units') }}</span>
+          <span class="px-4">{{ t('list.columns.score') }}</span>
+          <span class="px-4">{{ t('deal.timeToKeys') }}</span>
+        </div>
+        <PlannedCard v-for="other in complex.similar" :key="other.complexId" :complex="other" />
+        <RouterLink v-if="complex.cityKey" :to="{ name: 'city', params: { id: complex.cityKey } }" class="link mt-4 inline-block font-mono text-xs uppercase tracking-[0.1em]">
+          {{ t('projects.allInCity', { city: complex.cityName[locale] }) }} →
+        </RouterLink>
+      </section>
       <DeveloperGuide :project="complex" />
     </template>
   </div>

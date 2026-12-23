@@ -471,6 +471,10 @@
     "inCityIntro": "Official complexes in {city} that are being built or have finished permitting.",
     "noneInCity": "No complex in this city is being built or has finished permitting yet.",
     "seeAllInCity": "All real projects in this city ({count})",
+    "about": "About this project",
+    "similar": "Similar projects in {city}",
+    "similarIntro": "The projects of the same city with the closest readiness score.",
+    "allInCity": "All projects in {city}",
     "contact": {
       "title": "Want to know more about this project?",
       "text": "Leave your email and our team will look into it: who the developer is, the timetable, whether apartments nearby are for sale. We will get back to you in English or French.",

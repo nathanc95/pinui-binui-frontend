@@ -471,6 +471,10 @@
     "inCityIntro": "Périmètres officiels à {city} en chantier ou dont les permis sont délivrés.",
     "noneInCity": "Aucun périmètre de cette ville n'est encore en chantier ni doté de ses permis.",
     "seeAllInCity": "Tous les projets réels de cette ville ({count})",
+    "about": "À propos de ce projet",
+    "similar": "Projets comparables à {city}",
+    "similarIntro": "Les projets de la même ville dont la note d'avancement est la plus proche.",
+    "allInCity": "Tous les projets de {city}",
     "contact": {
       "title": "Envie d’en savoir plus sur ce projet ?",
       "text": "Laissez votre e-mail et notre équipe se renseigne : qui est le promoteur, le calendrier, si des appartements sont à vendre à proximité. Nous vous répondrons en français ou en anglais.",
