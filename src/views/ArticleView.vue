@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import ArticleBody from '@/components/ArticleBody.vue';
 import ArticleList from '@/components/ArticleList.vue';
 import { errorMessage } from '@/i18n';
 import { formatDay } from '@/lib/format';
@@ -49,22 +50,7 @@ const text = computed(() => article.value?.[locale.value]);
           </p>
           <p class="mt-6 text-lg">{{ text.intro }}</p>
         </header>
-        <section v-for="s in text.sections" :key="s.heading">
-          <h2 class="display text-3xl">{{ s.heading }}</h2>
-          <p v-for="p in s.paragraphs" :key="p" class="mt-3">{{ p }}</p>
-          <ul v-if="s.bullets.length" class="mt-3 list-disc space-y-2 pl-5"><li v-for="b in s.bullets" :key="b">{{ b }}</li></ul>
-        </section>
-        <div v-for="table in text.tables" :key="table.caption" class="overflow-x-auto">
-          <table class="w-full border-collapse text-sm">
-            <caption class="pb-2 text-left text-base font-semibold">{{ table.caption }}</caption>
-            <thead><tr class="border-b-2 border-rule text-left"><th v-for="c in table.columns" :key="c" scope="col" class="kicker py-2 pr-4">{{ c }}</th></tr></thead>
-            <tbody>
-              <tr v-for="(row, i) in table.rows" :key="i" class="border-b border-line">
-                <td v-for="(cell, j) in row" :key="j" class="py-2 pr-4" :class="{ 'whitespace-nowrap': /^[\d₪€~]/.test(cell) }">{{ cell }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <ArticleBody :text="text" />
         <nav class="sheet flex flex-wrap gap-x-6 gap-y-2 p-5" :aria-label="t('blog.next')">
           <RouterLink v-if="article.city" :to="{ name: 'city', params: { id: article.city } }" class="link">{{ t('blog.city') }}</RouterLink>
           <RouterLink to="/budget" class="link">{{ t('budget.title') }}</RouterLink>

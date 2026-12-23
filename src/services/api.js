@@ -89,6 +89,7 @@ export const investmentApi = {
   helpToFind: (body) => call('POST', '/investments/listings/help', { body }),
   articles: () => call('GET', '/investments/articles'),
   article: (slug) => call('GET', `/investments/articles/${encodeURIComponent(slug)}`),
+  page: (slug) => call('GET', `/investments/pages/${id(slug)}`),
   city: (key) => call('GET', `/investments/cities/${id(key)}`),
   visit: (body) => call('POST', '/investments/visit', { body }),
   follow: (body) => call('POST', '/investments/follow', { body }),

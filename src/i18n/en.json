@@ -12,7 +12,9 @@
       "cities": "Cities",
       "budget": "Budget",
       "blog": "Guides",
-      "search": "Search"
+      "search": "Search",
+      "report": "Report: permits by city",
+      "about": "About us and our method"
     },
     "language": "Language",
     "currency": "The currency you type in",

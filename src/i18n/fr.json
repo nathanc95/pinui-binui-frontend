@@ -12,7 +12,9 @@
       "cities": "Villes",
       "budget": "Budget",
       "blog": "Guides",
-      "search": "Recherche"
+      "search": "Recherche",
+      "report": "Rapport : les permis par ville",
+      "about": "Qui nous sommes et notre méthode"
     },
     "language": "Langue",
     "currency": "Devise de saisie",
